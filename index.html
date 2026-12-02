@@ -726,14 +726,14 @@ service cloud.firestore {
         // =========================================================================
         // Per l'uso su GitHub Pages o Netlify, sostituisci i valori qui sotto con
         // la configurazione del progetto Firebase dell'IIS "G.B. Vico":
-        const firebaseConfig = {
-  apiKey: "AIzaSyA1Xl24_l91sN_CBlUkdRwaGTK6ma15EhQ",
+        const SCHOOL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyA1Xl24_l91sN_CBlUkdRwaGTK6ma15EhQ",
   authDomain: "archivio-verifiche-vico-98dfa.firebaseapp.com",
   projectId: "archivio-verifiche-vico-98dfa",
   storageBucket: "archivio-verifiche-vico-98dfa.firebasestorage.app",
   messagingSenderId: "808290873910",
   appId: "1:808290873910:web:a622a1885b0acc3f971e97"
-};
+        };
 
         const ALLOWED_DOMAIN = "@iisgbvico.it";
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'iisgbvico-archivio-2026-2027';
