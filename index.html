@@ -314,7 +314,7 @@ async function onGoogleCred(resp) {
   try {
     setStatus("Accesso in corso...");
     await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(resp.credential));
-  } catch (e) { setError(authErr(e)); }
+  } catch (e) { setError(authErr(e) + " [" + (e.code || "") + " – " + (e.message || "") + "]"); }
   setStatus("");
 }
 function loginPopup() {
