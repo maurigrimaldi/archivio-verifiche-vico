@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archivio Verifiche &amp; File Classe – IIS "G.B. Vico"</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+ input,select,textarea{font-size:16px}
+ .on{background:#1d4ed8!important;color:#fff!important;border-color:#1d4ed8!important}
+ .tab-on{border-bottom:3px solid #1d4ed8;color:#1d4ed8;font-weight:700}
+ @media print{
+  body *{visibility:hidden}
+  body.pr-reg #print-area,body.pr-reg #print-area *,body.pr-qr #qr-poster,body.pr-qr #qr-poster *{visibility:visible}
+  #print-area,#qr-poster{position:absolute;left:0;top:0;width:100%}
+ }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+<header class="bg-blue-900 text-white shadow sticky top-0 z-30" style="padding-top:env(safe-area-inset-top)">
+ <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+   <div class="bg-white text-blue-900 font-extrabold rounded-lg w-10 h-10 flex items-center justify-center text-sm">VICO</div>
+   <div><h1 class="text-base font-bold leading-tight">Archivio Verifiche &amp; File Classe</h1>
+   <p class="text-xs text-blue-200">IIS "G.B. Vico" • A.S. 2026–2027</p></div>
+  </div>
+  <div id="badge" class="hidden items-center gap-2">
+   <span id="badge-email" class="text-xs bg-blue-800 px-2 py-1 rounded-full truncate max-w-[130px]"></span>
+   <button onclick="logout()" class="text-xs bg-red-600 px-2.5 py-1.5 rounded-lg font-semibold">Esci</button>
+  </div>
+ </div>
+</header>
+
+<main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5">
+
+<!-- LOGIN -->
+<section id="v-login" class="bg-white rounded-2xl shadow-sm border p-5 max-w-xl mx-auto">
+ <div class="text-center mb-5">
+  <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-2">ACCESSO RISERVATO DOCENTI</span>
+  <h2 class="text-xl font-bold">Identificazione Istituzionale</h2>
+  <p class="text-sm text-slate-600 mt-1">Solo account <strong>@iisgbvico.it</strong></p>
+ </div>
+ <div id="inapp" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium">
+  Sembra che tu stia usando il browser interno di un'app (WhatsApp, Instagram, Gmail…). Google blocca l'accesso da qui: tocca i tre puntini / l'icona di condivisione e scegli <strong>Apri in Safari</strong>.
+ </div>
+ <div class="bg-slate-50 border rounded-xl p-4 mb-4 text-xs space-y-2">
+  <div class="font-bold">🔒 Informativa Privacy (Art. 13 Reg. UE 679/2016 – GDPR)</div>
+  <p><strong>Titolare:</strong> IIS "G.B. Vico". Dati trattati: nome, email istituzionale, data/ora di deposito, classe, disciplina e allegati didattici, per la tracciabilità interna delle verifiche e la condivisione tra docenti (A.S. 2026–2027).</p>
+  <p class="text-red-700 font-semibold">Vietato caricare dati sensibili di studenti (diagnosi, certificazioni L. 104/92, PDP/PEI nominativi).</p>
+  <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+   <input id="consent" type="checkbox" class="mt-0.5 w-5 h-5">
+   <span class="font-medium">Dichiaro di aver letto l'informativa e mi impegno a non caricare dati sensibili di alunni.</span>
+  </label>
+ </div>
+ <div id="msg-status" class="hidden mb-3 p-3 rounded-xl bg-blue-50 border border-blue-300 text-blue-800 text-xs font-medium"></div>
+ <div id="msg-error" class="hidden mb-3 p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs font-medium"></div>
+
+ <div id="gsi-wrap" class="pointer-events-none opacity-50 flex flex-col items-center mb-2">
+  <div id="gsi-btn" class="min-h-[44px]"></div>
+ </div>
+ <div id="popup-wrap" class="hidden mb-2">
+  <button type="button" onclick="loginPopup()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl">Accedi con Google Workspace</button>
+ </div>
+ <p id="consent-hint" class="text-center text-[11px] text-slate-500 mb-3">Spunta la casella dell'informativa per abilitare l'accesso.</p>
+
+ <div class="flex items-center my-3"><div class="flex-grow border-t"></div><span class="mx-3 text-xs text-slate-400 uppercase font-semibold">oppure email e password</span><div class="flex-grow border-t"></div></div>
+ <form onsubmit="return false" class="space-y-3">
+  <input id="em" type="email" autocomplete="username" placeholder="nome.cognome@iisgbvico.it" class="w-full px-3.5 py-2.5 rounded-xl border">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password (min. 6 caratteri)" class="w-full px-3.5 py-2.5 rounded-xl border">
+  <div class="grid grid-cols-2 gap-2">
+   <button type="button" onclick="emailAuth('login')" class="bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm">Accedi</button>
+   <button type="button" onclick="emailAuth('register')" class="bg-slate-200 font-semibold py-2.5 rounded-xl text-sm">Crea Account</button>
+  </div>
+  <p class="text-[11px] text-slate-500">Con "Crea Account" riceverai una mail di verifica: l'accesso si sblocca solo dopo aver cliccato il link.</p>
+ </form>
+</section>
+
+<!-- VERIFICA EMAIL -->
+<section id="v-verify" class="hidden bg-white rounded-2xl shadow-sm border p-6 max-w-xl mx-auto text-center space-y-3">
+ <h2 class="text-lg font-bold">Verifica la tua email</h2>
+ <p class="text-sm text-slate-600">Abbiamo inviato un link di verifica a <strong id="verify-email"></strong>. Aprilo, poi torna qui.</p>
+ <div class="grid grid-cols-2 gap-2">
+  <button onclick="resendVerify()" class="bg-slate-200 font-semibold py-2.5 rounded-xl text-sm">Rinvia mail</button>
+  <button onclick="recheckVerify()" class="bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm">Ho verificato</button>
+ </div>
+ <p id="verify-msg" class="text-xs text-slate-500"></p>
+</section>
+
+<!-- APP -->
+<section id="v-app" class="hidden space-y-5">
+ <nav class="bg-white rounded-2xl shadow-sm border grid grid-cols-4 text-center text-xs overflow-hidden">
+  <button data-tab="archivia" class="tab py-3.5 tab-on">📦 Archivia</button>
+  <button data-tab="registro" class="tab py-3.5 text-slate-600">📋 Registro</button>
+  <button data-tab="files" class="tab py-3.5 text-slate-600">📂 File Classe</button>
+  <button data-tab="setup" class="tab py-3.5 text-slate-600">📱 QR &amp; Setup</button>
+ </nav>
+
+ <!-- ARCHIVIA -->
+ <div id="t-archivia" class="bg-white rounded-2xl shadow-sm border p-5 space-y-5">
+  <div><h2 class="text-lg font-bold">Deposito Plico Verifiche Scritte</h2>
+  <p class="text-xs text-slate-500">Compila i campi per protocollare l'archiviazione.</p></div>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-2">1. Quadrimestre</label><div id="g-quad" class="grid grid-cols-2 gap-2"></div></div>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-2">2. Indirizzo</label><div id="g-ind" class="grid grid-cols-3 gap-2"></div></div>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-2">3. Classe</label><div id="g-classe" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div></div>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-2">4. Disciplina</label><div id="g-mat" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></div>
+  <div class="grid sm:grid-cols-2 gap-4">
+   <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">5. Data</label><input id="a-date" type="date" class="w-full px-3 py-2.5 rounded-xl border"></div>
+   <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">6. Docente</label><input id="a-doc" type="text" placeholder="Prof. Mario Rossi" class="w-full px-3 py-2.5 rounded-xl border"></div>
+  </div>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">Note (facoltativo)</label><input id="a-note" type="text" placeholder="Plico da 24 verifiche – Faldone 2" class="w-full px-3 py-2.5 rounded-xl border"></div>
+  <button id="a-btn" onclick="saveDeposit()" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl text-base">✔ Registra Deposito in Archivio</button>
+  <div id="receipt" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm space-y-1">
+   <div class="font-bold">✅ Deposito protocollato <span id="receipt-code" class="text-xs font-mono bg-emerald-200 px-2 py-0.5 rounded"></span></div>
+   <p id="receipt-text" class="text-xs"></p>
+  </div>
+ </div>
+
+ <!-- REGISTRO -->
+ <div id="t-registro" class="hidden bg-white rounded-2xl shadow-sm border p-5 space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+   <div><h2 class="text-lg font-bold">Registro Generale</h2><p class="text-xs text-slate-500">Filtra ed esporta a fine quadrimestre.</p></div>
+   <div class="flex gap-2">
+    <button onclick="exportCSV()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📥 CSV</button>
+    <button onclick="printArea('pr-reg')" class="bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🖨 Stampa / PDF</button>
+   </div>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border">
+   <select id="r-quad" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutti i quadrimestri</option></select>
+   <select id="r-ind" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutti gli indirizzi</option></select>
+   <select id="r-classe" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutte le classi</option></select>
+   <select id="r-mat" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutte le discipline</option></select>
+   <input id="r-doc" type="text" placeholder="Cerca docente..." class="col-span-2 sm:col-span-1 px-2 py-2 rounded-lg border bg-white">
+  </div>
+  <div id="print-area">
+   <h1 class="hidden print:block text-lg font-bold mb-2">IIS "G.B. Vico" – Registro Archiviazione Verifiche (A.S. 2026–2027)</h1>
+   <div class="overflow-x-auto"><table class="w-full text-left text-xs">
+    <thead><tr class="bg-slate-100 border-b"><th class="p-2">Data</th><th class="p-2">Quadrimestre</th><th class="p-2">Classe</th><th class="p-2">Disciplina</th><th class="p-2">Docente</th><th class="p-2">Protocollo / Note</th></tr></thead>
+    <tbody id="r-body" class="divide-y"></tbody>
+   </table></div>
+   <p id="r-empty" class="hidden text-center text-xs text-slate-500 py-8">Nessuna registrazione trovata.</p>
+  </div>
+ </div>
+
+ <!-- FILE CLASSE -->
+ <div id="t-files" class="hidden space-y-5">
+  <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-4">
+   <div><h2 class="text-lg font-bold">Carica File nella Classe</h2>
+   <p class="text-xs text-slate-500">Visibili e scaricabili da tutti i docenti @iisgbvico.it.</p></div>
+   <div class="grid sm:grid-cols-3 gap-3">
+    <select id="f-quad" class="px-3 py-2.5 rounded-xl border bg-white"></select>
+    <select id="f-ind" class="px-3 py-2.5 rounded-xl border bg-white"></select>
+    <select id="f-classe" class="px-3 py-2.5 rounded-xl border bg-white font-bold text-blue-900"></select>
+    <select id="f-mat" class="px-3 py-2.5 rounded-xl border bg-white"></select>
+    <input id="f-title" type="text" placeholder="Titolo documento" class="px-3 py-2.5 rounded-xl border">
+    <input id="f-doc" type="text" placeholder="Docente" class="px-3 py-2.5 rounded-xl border">
+   </div>
+   <div class="bg-slate-50 border rounded-xl p-3 space-y-3">
+    <div class="flex gap-2 text-xs">
+     <button id="src-local" onclick="setSrc('local')" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-semibold">📎 File dal dispositivo</button>
+     <button id="src-link" onclick="setSrc('link')" class="px-3 py-1.5 rounded-lg bg-white border font-semibold">🔗 Link Drive</button>
+    </div>
+    <div id="box-local"><input id="f-file" type="file" class="block w-full text-xs">
+     <p class="text-[11px] text-slate-500 mt-1">Con Firebase Storage attivo: max 25 MB. Senza Storage: max 700 KB nel database.</p></div>
+    <div id="box-link" class="hidden"><input id="f-url" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-xl border bg-white">
+     <p class="text-[11px] text-slate-500 mt-1">Per file pesanti: condividi su Drive con il dominio e incolla il link.</p></div>
+   </div>
+   <p id="f-prog" class="hidden text-xs font-semibold text-blue-800"></p>
+   <button id="f-btn" onclick="uploadFile()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm">⬆️ Carica e Condividi</button>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-4">
+   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div><h3 class="text-base font-bold">Archivio File Condivisi</h3><p class="text-xs text-slate-500">Filtra per classe e copia il link da inviare ai colleghi.</p></div>
+    <button onclick="copyClassLink()" class="bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold px-3 py-2 rounded-xl">🔗 Copia link classe</button>
+   </div>
+   <div class="grid sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border">
+    <select id="ff-ind" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutti gli indirizzi</option></select>
+    <select id="ff-classe" class="px-2 py-2 rounded-lg border bg-white font-semibold"><option value="">Tutte le classi</option></select>
+    <select id="ff-mat" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutte le discipline</option></select>
+    <input id="ff-q" type="text" placeholder="Cerca..." class="px-2 py-2 rounded-lg border bg-white">
+   </div>
+   <div id="f-list" class="space-y-2.5"></div>
+   <p id="f-empty" class="hidden text-center text-xs text-slate-500 py-8">Nessun file per i criteri selezionati.</p>
+  </div>
+ </div>
+
+ <!-- SETUP -->
+ <div id="t-setup" class="hidden space-y-5">
+  <div class="bg-white rounded-2xl shadow-sm border p-5">
+   <h2 class="text-lg font-bold mb-1">Cartello QR-Code per la Porta dell'Archivio</h2>
+   <div class="flex flex-col sm:flex-row gap-2 mb-4">
+    <input id="qr-url" type="url" class="flex-1 px-3 py-2.5 rounded-xl border">
+    <button onclick="makeQR()" class="bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Aggiorna QR</button>
+    <button onclick="printArea('pr-qr')" class="bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl">🖨 Stampa</button>
+   </div>
+   <div id="qr-poster" class="border-2 border-dashed rounded-2xl p-6 text-center max-w-md mx-auto bg-slate-50">
+    <p class="text-xs font-extrabold uppercase tracking-widest text-blue-800">IIS "G.B. Vico" • A.S. 2026–2027</p>
+    <h3 class="text-lg font-extrabold mt-1">ARCHIVIO VERIFICHE SCRITTE</h3>
+    <p class="text-xs text-slate-600 mt-1 mb-4">Inquadra il QR con la fotocamera per registrare il deposito o accedere ai file di classe.</p>
+    <div id="qr-canvas" class="inline-block bg-white p-3 rounded-xl border"></div>
+    <p id="qr-caption" class="text-[11px] font-mono text-slate-500 mt-3 break-all"></p>
+    <p class="text-[11px] font-semibold mt-2">Accesso riservato ai docenti @iisgbvico.it</p>
+   </div>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-3 text-xs">
+   <h3 class="text-base font-bold">Regole Firebase (da incollare nella console)</h3>
+   <p class="text-slate-600">Authentication → Impostazioni → Domini autorizzati: aggiungi <code>maurigrimaldi.github.io</code>.</p>
+   <div class="font-bold">Firestore → Regole</div><pre id="rules-fs" class="bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
+   <div class="font-bold">Storage → Regole</div><pre id="rules-st" class="bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+ IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016
+</footer>
+
+<script>
+/* ============ CONFIGURAZIONE ============ */
+// Firebase Console → Authentication → Metodo di accesso → Google → "Web client ID"
+// (poi in Google Cloud → Credenziali aggiungi https://maurigrimaldi.github.io tra le "Origini JavaScript autorizzate")
+const GOOGLE_CLIENT_ID = "808290873910-rqitfsv1mbc30id2n6rbp3ttnpvhr0m6.apps.googleusercontent.com.apps.googleusercontent.com";
+const DOM = "@iisgbvico.it";
+const FB = {
+  apiKey: "AIzaSyA1Xl24_l91sN_CBlUkdRwaGTK6ma15EhQ",
+  authDomain: "archivio-verifiche-vico-98dfa.firebaseapp.com",
+  projectId: "archivio-verifiche-vico-98dfa",
+  storageBucket: "archivio-verifiche-vico-98dfa.firebasestorage.app",
+  messagingSenderId: "808290873910",
+  appId: "1:808290873910:web:a622a1885b0acc3f971e97"
+};
+const QUADS = ["1° Quadrimestre (Set-Gen)", "2° Quadrimestre (Gen-Giu)"];
+const S = {
+  "Liceo Classico": { classi: ["1A","2A","3A","4A","5A","1B","2B","3B","4B","5B","1C","2C","3C","4C","5C","3D","4D","5D"],
+    materie: ["Italiano","Latino","Greco","Inglese","Matematica"] },
+  "Liceo Linguistico": { classi: ["1A","2A","3A","4A","5A","1B","2B","3B","4B","5B","2C","4C"],
+    materie: ["Italiano","Latino","Inglese","Francese","Spagnolo","Tedesco","Matematica"] },
+  "ITE": { classi: ["1A AFM","2A AFM","3A AFM","4A AFM","5A AFM","3B ITE","4B ITE"],
+    materie: ["Italiano","Lingue straniere","Inglese","Economia aziendale","Informatica","Matematica"] }
+};
+const INDS = Object.keys(S);
+const ALLMAT = [...new Set(INDS.flatMap(i => S[i].materie))];
+
+firebase.initializeApp(FB);
+const auth = firebase.auth(), db = firebase.firestore();
+let storage = null; try { storage = firebase.storage(); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmtDate = d => { if (!d) return ""; const [y,m,g] = d.split("-"); return `${g}/${m}/${y}`; };
+const fmtBytes = b => b < 1024 ? b + " B" : b < 1048576 ? (b/1024).toFixed(1) + " KB" : (b/1048576).toFixed(2) + " MB";
+
+let me = null, unsubs = [], records = [], files = [], src = "local";
+const sel = { quad: QUADS[0], ind: INDS[0], classe: S[INDS[0]].classi[0], mat: S[INDS[0]].materie[0] };
+
+/* ============ MESSAGGI ============ */
+function setStatus(m) { const b = $("msg-status"); b.textContent = m || ""; b.classList.toggle("hidden", !m); }
+function setError(m) { const b = $("msg-error"); b.textContent = m || ""; b.classList.toggle("hidden", !m); }
+function authErr(e) {
+  const c = (e && e.code) || "";
+  const t = {
+    "auth/unauthorized-domain": "Dominio non autorizzato: in Firebase → Authentication → Impostazioni → Domini autorizzati aggiungi maurigrimaldi.github.io.",
+    "auth/operation-not-allowed": "Metodo di accesso non abilitato in Firebase → Authentication → Metodo di accesso.",
+    "auth/popup-blocked": "Popup bloccato da Safari: consentilo e riprova.",
+    "auth/popup-closed-by-user": "Finestra di accesso chiusa prima del termine.",
+    "auth/cancelled-popup-request": "Richiesta annullata, riprova.",
+    "auth/invalid-credential": "Credenziali non valide.",
+    "auth/wrong-password": "Password errata.",
+    "auth/user-not-found": "Account inesistente: usa 'Crea Account'.",
+    "auth/email-already-in-use": "Email già registrata: usa 'Accedi'.",
+    "auth/weak-password": "Password troppo debole (minimo 6 caratteri).",
+    "auth/network-request-failed": "Errore di rete: controlla la connessione."
+  };
+  return t[c] || `Errore (${c}): ${e && e.message || "riprova."}`;
+}
+function consentOk() {
+  if (!$("consent").checked) { setError("Spunta prima la casella dell'informativa privacy GDPR."); return false; }
+  setError(""); return true;
+}
+
+/* ============ LOGIN ============ */
+function initLogin() {
+  if (/FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\//i.test(navigator.userAgent)) $("inapp").classList.remove("hidden");
+  $("consent").addEventListener("change", e => {
+    const on = e.target.checked;
+    $("gsi-wrap").classList.toggle("pointer-events-none", !on);
+    $("gsi-wrap").classList.toggle("opacity-50", !on);
+    $("consent-hint").classList.toggle("hidden", on);
+    if (on) setError("");
+  });
+  initGoogle(0);
+}
+function initGoogle(n) {
+  if (GOOGLE_CLIENT_ID.startsWith("INCOLLA")) {
+    // Modalità di riserva: popup Firebase (meno affidabile su iPhone)
+    $("gsi-wrap").classList.add("hidden"); $("popup-wrap").classList.remove("hidden");
+    return;
+  }
+  if (!(window.google && google.accounts && google.accounts.id)) {
+    if (n < 40) return setTimeout(() => initGoogle(n + 1), 250);
+    return setError("Impossibile caricare Google Sign-In. Controlla la connessione o disattiva i blocchi contenuti.");
+  }
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCred });
+  google.accounts.id.renderButton($("gsi-btn"), { theme: "filled_blue", size: "large", width: 300, text: "signin_with", locale: "it" });
+}
+async function onGoogleCred(resp) {
+  try {
+    setStatus("Accesso in corso...");
+    await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(resp.credential));
+  } catch (e) { setError(authErr(e)); }
+  setStatus("");
+}
+function loginPopup() {
+  if (!consentOk()) return;
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({ hd: "iisgbvico.it", prompt: "select_account" });
+  setStatus("Apertura finestra Google...");
+  auth.signInWithPopup(p).then(() => setStatus("")).catch(e => { setStatus(""); setError(authErr(e)); });
+}
+async function emailAuth(mode) {
+  if (!consentOk()) return;
+  const em = $("em").value.trim().toLowerCase(), pw = $("pw").value;
+  if (!em.endsWith(DOM)) return setError("Inserisci un indirizzo istituzionale @iisgbvico.it.");
+  if (pw.length < 6) return setError("La password deve avere almeno 6 caratteri.");
+  setStatus("Verifica in corso...");
+  try {
+    if (mode === "register") {
+      const c = await auth.createUserWithEmailAndPassword(em, pw);
+      await c.user.sendEmailVerification();
+    } else await auth.signInWithEmailAndPassword(em, pw);
+  } catch (e) { setError(authErr(e)); }
+  setStatus("");
+}
+async function resendVerify() {
+  try { await auth.currentUser.sendEmailVerification(); $("verify-msg").textContent = "Mail inviata di nuovo (controlla anche lo spam)."; }
+  catch (e) { $("verify-msg").textContent = authErr(e); }
+}
+async function recheckVerify() {
+  await auth.currentUser.reload();
+  if (auth.currentUser.emailVerified) onAuth(auth.currentUser);
+  else $("verify-msg").textContent = "Email non ancora verificata.";
+}
+function logout() { auth.signOut(); }
+
+function showView(v) {
+  ["login","verify","app"].forEach(k => $("v-" + k).classList.toggle("hidden", k !== v));
+  const b = $("badge"); b.classList.toggle("hidden", v === "login"); b.classList.toggle("flex", v !== "login");
+}
+function onAuth(user) {
+  if (!user) {
+    me = null; unsubs.forEach(u => u()); unsubs = []; records = []; files = [];
+    showView("login"); return;
+  }
+  const em = (user.email || "").toLowerCase();
+  $("badge-email").textContent = em;
+  if (!em.endsWith(DOM)) { auth.signOut(); setError("Accesso negato: serve un account @iisgbvico.it."); return; }
+  if (!user.emailVerified) { $("verify-email").textContent = em; showView("verify"); return; }
+  if (me && me.email === em) return;
+  me = { email: em };
+  showView("app");
+  const name = user.displayName || nameFromEmail(em);
+  if (!$("a-doc").value) $("a-doc").value = name;
+  if (!$("f-doc").value) $("f-doc").value = name;
+  unsubs.push(db.collection("archivio_verifiche").orderBy("createdAt", "desc").onSnapshot(
+    s => { records = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRegistro(); },
+    e => console.error("archivio_verifiche:", e)));
+  unsubs.push(db.collection("archivio_file_classe").orderBy("createdAt", "desc").onSnapshot(
+    s => { files = s.docs.map(d => ({ id: d.id, ...d.data() })); renderFiles(); },
+    e => console.error("archivio_file_classe:", e)));
+  const p = new URLSearchParams(location.search), c = p.get("classe"), i = p.get("ind");
+  if (c) {
+    switchTab("files");
+    if (i && S[i]) { $("ff-ind").value = i; fillClassi("ff-classe", i, "Tutte le classi"); }
+    $("ff-classe").value = c; renderFiles();
+  }
+}
+function nameFromEmail(em) {
+  const p = em.split("@")[0].split(".");
+  return p.length >= 2 ? "Prof. " + p.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" ") : "";
+}
+
+/* ============ UI GENERALE ============ */
+function switchTab(t) {
+  ["archivia","registro","files","setup"].forEach(k => $("t-" + k).classList.toggle("hidden", k !== t));
+  document.querySelectorAll(".tab").forEach(b => {
+    const on = b.dataset.tab === t;
+    b.classList.toggle("tab-on", on); b.classList.toggle("text-slate-600", !on);
+  });
+}
+function chips(boxId, list, current, key, cls) {
+  const box = $(boxId); box.innerHTML = "";
+  list.forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = v;
+    b.className = `${cls} py-2.5 px-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white` + (v === current ? " on" : "");
+    b.onclick = () => { sel[key] = v; if (key === "ind") fixSel(); renderChips(); };
+    box.appendChild(b);
+  });
+}
+function fixSel() {
+  if (!S[sel.ind].classi.includes(sel.classe)) sel.classe = S[sel.ind].classi[0];
+  if (!S[sel.ind].materie.includes(sel.mat)) sel.mat = S[sel.ind].materie[0];
+}
+function renderChips() {
+  chips("g-quad", QUADS, sel.quad, "quad", "");
+  chips("g-ind", INDS, sel.ind, "ind", "");
+  chips("g-classe", S[sel.ind].classi, sel.classe, "classe", "");
+  chips("g-mat", S[sel.ind].materie, sel.mat, "mat", "");
+}
+function opts(list, first) {
+  return (first ? `<option value="">${first}</option>` : "") + list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+function fillClassi(id, ind, first) {
+  const list = ind ? S[ind].classi : [...new Set(INDS.flatMap(i => S[i].classi))];
+  $(id).innerHTML = opts(list, first);
+}
+function initSelectors() {
+  $("r-quad").innerHTML = opts(QUADS, "Tutti i quadrimestri");
+  $("r-ind").innerHTML = opts(INDS, "Tutti gli indirizzi");
+  $("r-mat").innerHTML = opts(ALLMAT, "Tutte le discipline");
+  $("ff-ind").innerHTML = opts(INDS, "Tutti gli indirizzi");
+  $("ff-mat").innerHTML = opts(ALLMAT, "Tutte le discipline");
+  fillClassi("r-classe", "", "Tutte le classi"); fillClassi("ff-classe", "", "Tutte le classi");
+  $("f-quad").innerHTML = opts(QUADS); $("f-ind").innerHTML = opts(INDS);
+  fillFileForm();
+  $("r-ind").onchange = () => { fillClassi("r-classe", $("r-ind").value, "Tutte le classi"); renderRegistro(); };
+  ["r-quad","r-classe","r-mat"].forEach(i => $(i).onchange = renderRegistro);
+  $("r-doc").oninput = renderRegistro;
+  $("ff-ind").onchange = () => { fillClassi("ff-classe", $("ff-ind").value, "Tutte le classi"); renderFiles(); };
+  ["ff-classe","ff-mat"].forEach(i => $(i).onchange = renderFiles);
+  $("ff-q").oninput = renderFiles;
+  $("f-ind").onchange = fillFileForm;
+}
+function fillFileForm() {
+  const i = $("f-ind").value;
+  $("f-classe").innerHTML = opts(S[i].classi); $("f-mat").innerHTML = opts(S[i].materie);
+}
+
+/* ============ DEPOSITO ============ */
+async function saveDeposit() {
+  if (!me) return;
+  const doc = $("a-doc").value.trim(), date = $("a-date").value;
+  if (!doc || !date) return alert("Inserisci data e nome del docente.");
+  const btn = $("a-btn"); btn.disabled = true; btn.textContent = "Salvataggio...";
+  const rec = {
+    protocollo: "VICO-" + Date.now().toString().slice(-6),
+    quadrimestre: sel.quad, indirizzo: sel.ind, classe: sel.classe, materia: sel.mat,
+    dataDeposito: date, docente: doc, note: $("a-note").value.trim(),
+    emailDocente: me.email, createdAt: new Date().toISOString()
+  };
+  try {
+    await db.collection("archivio_verifiche").add(rec);
+    $("receipt-code").textContent = rec.protocollo;
+    $("receipt-text").innerHTML = `<strong>${esc(rec.docente)}</strong> ha depositato le verifiche di <strong>${esc(rec.materia)}</strong> per la classe <strong>${esc(rec.classe)} (${esc(rec.indirizzo)})</strong> – ${esc(rec.quadrimestre)} il ${fmtDate(rec.dataDeposito)}.`;
+    $("receipt").classList.remove("hidden"); $("a-note").value = "";
+  } catch (e) { alert("Errore di salvataggio: " + e.message); }
+  btn.disabled = false; btn.textContent = "✔ Registra Deposito in Archivio";
+}
+
+/* ============ REGISTRO ============ */
+function renderRegistro() {
+  const q = $("r-quad").value, i = $("r-ind").value, c = $("r-classe").value, m = $("r-mat").value, d = $("r-doc").value.trim().toLowerCase();
+  const list = records.filter(r => (!q || r.quadrimestre === q) && (!i || r.indirizzo === i) && (!c || r.classe === c) && (!m || r.materia === m) && (!d || (r.docente || "").toLowerCase().includes(d)));
+  $("r-empty").classList.toggle("hidden", list.length > 0);
+  $("r-body").innerHTML = list.map(r => `<tr>
+   <td class="p-2 whitespace-nowrap">${fmtDate(r.dataDeposito)}</td><td class="p-2">${esc(r.quadrimestre)}</td>
+   <td class="p-2 font-bold text-blue-900">${esc(r.classe)} <span class="font-normal text-slate-500">(${esc(r.indirizzo)})</span></td>
+   <td class="p-2 font-semibold">${esc(r.materia)}</td><td class="p-2">${esc(r.docente)}</td>
+   <td class="p-2 text-slate-600"><span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">${esc(r.protocollo)}</span> ${esc(r.note)}</td></tr>`).join("");
+}
+function exportCSV() {
+  const h = ["Protocollo","Data","Quadrimestre","Indirizzo","Classe","Disciplina","Docente","Email","Note"];
+  const rows = records.map(r => [r.protocollo, r.dataDeposito, r.quadrimestre, r.indirizzo, r.classe, r.materia, r.docente, r.emailDocente, r.note]
+    .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+  const blob = new Blob(["\uFEFF" + [h.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "Registro_Verifiche_Vico_2026-2027.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function printArea(cls) {
+  document.body.classList.add(cls);
+  window.addEventListener("afterprint", () => document.body.classList.remove(cls), { once: true });
+  window.print();
+}
+
+/* ============ FILE CLASSE ============ */
+function setSrc(m) {
+  src = m;
+  $("box-local").classList.toggle("hidden", m !== "local"); $("box-link").classList.toggle("hidden", m === "local");
+  $("src-local").className = "px-3 py-1.5 rounded-lg font-semibold " + (m === "local" ? "bg-blue-700 text-white" : "bg-white border");
+  $("src-link").className = "px-3 py-1.5 rounded-lg font-semibold " + (m === "link" ? "bg-blue-700 text-white" : "bg-white border");
+}
+function toB64(f) { return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(f); }); }
+async function uploadFile() {
+  if (!me) return;
+  const base = { quadrimestre: $("f-quad").value, indirizzo: $("f-ind").value, classe: $("f-classe").value, materia: $("f-mat").value,
+    titolo: $("f-title").value.trim(), docente: $("f-doc").value.trim(), uploaderEmail: me.email };
+  if (!base.titolo || !base.docente) return alert("Inserisci titolo e docente.");
+  const btn = $("f-btn"), prog = $("f-prog"); btn.disabled = true;
+  const done = n => { $("f-title").value = ""; $("f-file").value = ""; $("f-url").value = ""; alert(n); };
+  try {
+    if (src === "link") {
+      const url = $("f-url").value.trim();
+      if (!url) return alert("Inserisci un link valido.");
+      await db.collection("archivio_file_classe").add({ ...base, fileName: "Collegamento Google Drive", fileSize: 0, mimeType: "text/uri-list",
+        storageType: "drive_link", downloadUrl: url, createdAt: new Date().toISOString() });
+      return done("Link condiviso nella classe " + base.classe + "!");
+    }
+    const file = $("f-file").files[0];
+    if (!file) return alert("Seleziona un file.");
+    if (storage) {
+      try {
+        prog.classList.remove("hidden"); prog.textContent = "Caricamento 0%";
+        const ref = storage.ref(`classi_vico/${base.indirizzo}/${base.classe}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
+        const task = ref.put(file);
+        await new Promise((ok, ko) => task.on("state_changed",
+          s => prog.textContent = "Caricamento " + Math.round(s.bytesTransferred / s.totalBytes * 100) + "%", ko, ok));
+        const downloadUrl = await ref.getDownloadURL();
+        await db.collection("archivio_file_classe").add({ ...base, fileName: file.name, fileSize: file.size, mimeType: file.type || "application/octet-stream",
+          storageType: "firebase_storage", storagePath: ref.fullPath, downloadUrl, createdAt: new Date().toISOString() });
+        prog.classList.add("hidden");
+        return done(`File "${file.name}" caricato!`);
+      } catch (e) { prog.classList.add("hidden"); console.warn("Storage non disponibile, provo Firestore:", e); }
+    }
+    if (file.size > 700 * 1024) return alert("File oltre 700 KB e Firebase Storage non è attivo: attivalo oppure usa il link Drive.");
+    await db.collection("archivio_file_classe").add({ ...base, fileName: file.name, fileSize: file.size, mimeType: file.type || "application/octet-stream",
+      storageType: "firestore_inline", base64Data: await toB64(file), createdAt: new Date().toISOString() });
+    done(`File "${file.name}" caricato!`);
+  } catch (e) { alert("Errore caricamento: " + e.message); }
+  finally { btn.disabled = false; }
+}
+function renderFiles() {
+  const i = $("ff-ind").value, c = $("ff-classe").value, m = $("ff-mat").value, q = $("ff-q").value.trim().toLowerCase();
+  const list = files.filter(f => (!i || f.indirizzo === i) && (!c || f.classe === c) && (!m || f.materia === m) &&
+    (!q || `${f.titolo} ${f.fileName} ${f.docente} ${f.classe}`.toLowerCase().includes(q)));
+  $("f-empty").classList.toggle("hidden", list.length > 0);
+  $("f-list").innerHTML = list.map(f => {
+    const own = me && f.uploaderEmail === me.email;
+    return `<div class="p-3.5 rounded-xl border bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+     <div class="space-y-1">
+      <div class="flex flex-wrap items-center gap-1.5">
+       <span class="bg-blue-900 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${esc(f.classe)} • ${esc(f.indirizzo)}</span>
+       <span class="bg-indigo-100 text-indigo-800 text-[11px] font-semibold px-2 py-0.5 rounded-md">${esc(f.materia)}</span>
+       <span class="text-[11px] text-slate-500">${esc(f.quadrimestre)}</span></div>
+      <div class="font-bold text-sm">${esc(f.titolo)}</div>
+      <div class="text-xs text-slate-600">File: <span class="font-mono text-[11px]">${esc(f.fileName)}</span> (${f.fileSize ? fmtBytes(f.fileSize) : "Link esterno"}) • ${esc(f.docente)} • ${f.createdAt ? new Date(f.createdAt).toLocaleDateString("it-IT") : ""}</div>
+     </div>
+     <div class="flex items-center gap-2 shrink-0">
+      <button data-dl="${esc(f.id)}" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">⬇️ Scarica</button>
+      ${own ? `<button data-del="${esc(f.id)}" title="Elimina" class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-2 rounded-xl">🗑</button>` : ""}
+     </div></div>`;
+  }).join("");
+}
+function downloadFile(id) {
+  const f = files.find(x => x.id === id); if (!f) return;
+  if (f.storageType === "firestore_inline" && f.base64Data) {
+    const a = document.createElement("a"); a.href = f.base64Data; a.download = f.fileName || "allegato"; a.click();
+  } else window.open(f.downloadUrl, "_blank", "noopener");
+}
+async function deleteFile(id) {
+  const f = files.find(x => x.id === id);
+  if (!f || !confirm(`Eliminare "${f.titolo}"?`)) return;
+  try {
+    if (f.storageType === "firebase_storage" && storage && f.storagePath) { try { await storage.ref(f.storagePath).delete(); } catch (e) {} }
+    await db.collection("archivio_file_classe").doc(id).delete();
+  } catch (e) { alert("Errore eliminazione: " + e.message); }
+}
+function copyClassLink() {
+  const p = new URLSearchParams(), i = $("ff-ind").value, c = $("ff-classe").value;
+  if (i) p.set("ind", i); if (c) p.set("classe", c);
+  const url = location.origin + location.pathname + (p.toString() ? "?" + p : "");
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(() => alert("Link copiato:\n" + url)).catch(() => prompt("Copia il link:", url));
+}
+
+/* ============ QR & REGOLE ============ */
+function makeQR() {
+  const url = $("qr-url").value.trim() || location.origin + location.pathname;
+  $("qr-canvas").innerHTML = "";
+  new QRCode($("qr-canvas"), { text: url, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  $("qr-caption").textContent = url;
+}
+const RULES_FS = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ok() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@iisgbvico\\\\.it$');
+    }
+    match /archivio_verifiche/{id} {
+      allow read, create: if ok();
+      allow update, delete: if false;
+    }
+    match /archivio_file_classe/{id} {
+      allow read, create: if ok();
+      allow delete: if ok() && request.auth.token.email == resource.data.uploaderEmail;
+      allow update: if false;
+    }
+  }
+}`;
+const RULES_ST = `rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /classi_vico/{allPaths=**} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@iisgbvico\\\\.it$');
+      allow write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@iisgbvico\\\\.it$')
+        && request.resource.size < 25 * 1024 * 1024;
+    }
+  }
+}`;
+
+/* ============ AVVIO ============ */
+window.addEventListener("DOMContentLoaded", () => {
+  const t = new Date(), m = t.getMonth() + 1;
+  $("a-date").value = `${t.getFullYear()}-${String(m).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  sel.quad = (m >= 9 || m === 1) ? QUADS[0] : QUADS[1];
+  $("rules-fs").textContent = RULES_FS; $("rules-st").textContent = RULES_ST;
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  $("f-list").addEventListener("click", e => {
+    const d = e.target.closest("[data-dl]"), x = e.target.closest("[data-del]");
+    if (d) downloadFile(d.dataset.dl); else if (x) deleteFile(x.dataset.del);
+  });
+  initSelectors(); renderChips(); $("f-quad").value = sel.quad;
+  $("qr-url").value = location.origin + location.pathname;
+  try { makeQR(); } catch (e) { console.warn("QR:", e); }
+  initLogin();
+  auth.onAuthStateChanged(onAuth);
+});
+</script>
+</body>
+</html>
