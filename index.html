@@ -56,7 +56,7 @@
       </div>
       <div id="user-badge" class="hidden items-center gap-2">
         <span id="user-email-display" class="text-xs bg-blue-800 px-2.5 py-1 rounded-full border border-blue-700 truncate max-w-[150px] sm:max-w-[220px]"></span>
-        <button onclick="logoutUser()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded-lg font-semibold transition">
+        <button type="button" onclick="logoutUser()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded-lg font-semibold transition">
           Esci
         </button>
       </div>
@@ -76,6 +76,9 @@
         <p class="text-sm text-slate-600 mt-1">
           Consentito esclusivamente agli account con dominio <strong>@iisgbvico.it</strong>
         </p>
+        <p id="app-boot-indicator" class="text-[11px] text-amber-700 font-mono mt-1">
+          Inizializzazione sistema in corso...
+        </p>
       </div>
 
       <!-- Informativa GDPR Art. 13 Reg. UE 679/2016 -->
@@ -90,7 +93,7 @@
           Divieto GDPR: &egrave; severamente vietato caricare nei file condivisi dati personali sensibili o particolari di studenti (es. diagnosi cliniche, certificazioni L. 104/92, PDP/PEI nominativi).
         </p>
         <label class="flex items-start gap-2.5 pt-2 cursor-pointer select-none">
-          <input id="gdpr-consent" type="checkbox" class="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+          <input id="gdpr-consent" type="checkbox" class="mt-0.5 w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
           <span class="font-medium text-slate-900">
             Dichiaro di aver letto l'informativa ex art. 13 GDPR e mi impegno a non caricare dati sensibili di alunni.
           </span>
@@ -101,8 +104,8 @@
       <div id="login-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs font-medium"></div>
 
       <!-- Accesso Google Workspace -->
-      <button type="button" id="google-login-btn" onclick="loginWithGoogle()" class="w-full bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow flex items-center justify-center gap-3 transition mb-4">
-        <svg class="w-5 h-5 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
+      <button type="button" id="google-login-btn" class="w-full bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold py-3.5 px-4 rounded-xl shadow flex items-center justify-center gap-3 transition mb-4 cursor-pointer">
+        <svg class="w-5 h-5 bg-white rounded-full p-0.5 shrink-0" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
           <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
@@ -144,16 +147,16 @@
 
       <!-- BARRA DI NAVIGAZIONE A 4 SCHEDE -->
       <nav class="bg-white rounded-2xl shadow-sm border border-slate-200 grid grid-cols-4 text-center text-xs sm:text-sm overflow-hidden no-print">
-        <button id="tab-btn-archivia" onclick="switchTab('archivia')" class="py-3.5 px-1 tab-active transition">
+        <button type="button" id="tab-btn-archivia" onclick="switchTab('archivia')" class="py-3.5 px-1 tab-active transition">
           &#128230; Archivia
         </button>
-        <button id="tab-btn-registro" onclick="switchTab('registro')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
+        <button type="button" id="tab-btn-registro" onclick="switchTab('registro')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
           &#128203; Registro
         </button>
-        <button id="tab-btn-files" onclick="switchTab('files')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
+        <button type="button" id="tab-btn-files" onclick="switchTab('files')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
           &#128194; File Classe
         </button>
-        <button id="tab-btn-setup" onclick="switchTab('setup')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
+        <button type="button" id="tab-btn-setup" onclick="switchTab('setup')" class="py-3.5 px-1 text-slate-600 hover:bg-slate-50 transition">
           &#128241; QR &amp; Setup
         </button>
       </nav>
@@ -252,10 +255,10 @@
             <p class="text-xs text-slate-500">Filtra ed esporta il registro al termine del 1° o 2° quadrimestre.</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="exportCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <button type="button" onclick="exportCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
               &#128229; Esporta CSV
             </button>
-            <button onclick="printRegistro()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <button type="button" onclick="printRegistro()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
               &#128424; Stampa / PDF
             </button>
           </div>
@@ -412,7 +415,7 @@
               <h3 class="text-base font-bold text-slate-900">Archivio File Condivisi per Classe</h3>
               <p class="text-xs text-slate-500">Filtra per classe per scaricare i materiali o copiare il link diretto da inviare ai colleghi.</p>
             </div>
-            <button onclick="copyClassShareLink()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+            <button type="button" onclick="copyClassShareLink()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold px-3 py-2 rounded-xl transition">
               &#128279; Copia Link Classe Selezionata
             </button>
           </div>
@@ -450,10 +453,10 @@
 
           <div class="flex flex-col sm:flex-row gap-2 mb-4 no-print">
             <input id="qr-url-input" type="url" placeholder="https://maurigrimaldi.github.io/archivio-verifiche-vico/" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-            <button onclick="generateQRCode()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+            <button type="button" onclick="generateQRCode()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
               Aggiorna QR
             </button>
-            <button onclick="printQRPoster()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+            <button type="button" onclick="printQRPoster()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
               &#128424; Stampa Cartello
             </button>
           </div>
@@ -500,221 +503,4 @@ service cloud.firestore {
 
           <div>
             <div class="font-bold text-slate-800 mb-1">2. Regole Firebase Storage (per allegati fino a 25 MB):</div>
-            <pre class="bg-slate-900 text-sky-300 p-3.5 rounded-xl overflow-x-auto text-[11px] leading-relaxed">rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /classi_vico/{allPaths=**} {
-      allow read, write: if request.auth != null
-        &amp;&amp; request.auth.token.email.matches('.*@iisgbvico\\.it$')
-        &amp;&amp; request.resource.size &lt; 25 * 1024 * 1024;
-    }
-  }
-}</pre>
-          </div>
-        </div>
-      </div>
-
-    </section>
-  </main>
-
-  <footer class="text-center text-[11px] text-slate-500 py-4 px-4 no-print">
-    IIS "G.B. Vico" &bull; Sistema di Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) &bull; Conforme Reg. UE 679/2016
-  </footer>
-
-  <script>
-    // =========================================================================
-    // 1. CONFIGURAZIONE FIREBASE (PROGETTO archivio-verifiche-vico-98dfa)
-    // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyA1Xl24_l91sN_CBlUkdRwaGTK6ma15EhQ",
-      authDomain: "archivio-verifiche-vico-98dfa.firebaseapp.com",
-      projectId: "archivio-verifiche-vico-98dfa",
-      storageBucket: "archivio-verifiche-vico-98dfa.firebasestorage.app",
-      messagingSenderId: "808290873910",
-      appId: "1:808290873910:web:a622a1885b0acc3f971e97"
-    };
-
-    const ALLOWED_DOMAIN = "@iisgbvico.it";
-
-    firebase.initializeApp(FIREBASE_CONFIG);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    let storage = null;
-    try {
-      storage = firebase.storage();
-    } catch (e) {
-      storage = null;
-    }
-
-    // =========================================================================
-    // 2. STRUTTURA CLASSI E DISCIPLINE IIS "G.B. VICO" (A.S. 2026-2027)
-    // =========================================================================
-    const STRUTTURA_SCUOLA = {
-      "Liceo Classico": {
-        classi: [
-          "1A", "2A", "3A", "4A", "5A",
-          "1B", "2B", "3B", "4B", "5B",
-          "1C", "2C", "3C", "4C", "5C",
-          "3D", "4D", "5D"
-        ],
-        materie: ["Italiano", "Latino", "Greco", "Inglese", "Matematica"]
-      },
-      "Liceo Linguistico": {
-        classi: [
-          "1A", "2A", "3A", "4A", "5A",
-          "1B", "2B", "3B", "4B", "5B",
-          "2C", "4C"
-        ],
-        materie: ["Italiano", "Latino", "Inglese", "Francese", "Spagnolo", "Tedesco", "Matematica"]
-      },
-      "ITE": {
-        classi: [
-          "1A AFM", "2A AFM", "3A AFM", "4A AFM", "5A AFM",
-          "3B ITE", "4B ITE"
-        ],
-        materie: ["Italiano", "Lingue straniere", "Inglese", "Economia aziendale", "Informatica", "Matematica"]
-      }
-    };
-
-    // Stato applicativo
-    let currentUser = null;
-    let authActionMode = "login";
-    let selectedQuadrimestre = "";
-    let selectedIndirizzo = "Liceo Classico";
-    let selectedClasse = "1A";
-    let selectedMateria = "Italiano";
-    let fileSourceMode = "local";
-
-    let archiveRecords = [];
-    let sharedFiles = [];
-
-    // =========================================================================
-    // 3. INIZIALIZZAZIONE UI & STATO AUTENTICAZIONE
-    // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-      document.getElementById("deposit-date").value = `${yyyy}-${mm}-${dd}`;
-
-      // Selezione automatica quadrimestre (Set-Gen vs Gen-Giu)
-      const month = today.getMonth() + 1;
-      const defaultQuad = (month >= 9 || month === 1)
-        ? "1° Quadrimestre (Set-Gen)"
-        : "2° Quadrimestre (Gen-Giu)";
-      selectQuadrimestre(defaultQuad);
-      document.getElementById("file-quad").value = defaultQuad;
-
-      selectIndirizzo("Liceo Classico");
-      populateFileFormSelectors();
-      populateAllFilterDropdowns();
-
-      // URL per QR code
-      const currentUrl = window.location.href.split("?")[0];
-      document.getElementById("qr-url-input").value = currentUrl;
-      generateQRCode();
-
-      // Gestisce eventuale ritorno da redirect
-      auth.getRedirectResult()
-        .then((result) => {
-          if (result && result.user) {
-            const email = (result.user.email || "").toLowerCase();
-            if (!email.endsWith(ALLOWED_DOMAIN)) {
-              auth.signOut();
-              showLoginError("Accesso negato: l'account selezionato non appartiene al dominio @iisgbvico.it.");
-            }
-          }
-        })
-        .catch((err) => {
-          hideLoginStatus();
-          showLoginError(formatFirebaseAuthError(err));
-        });
-
-      // Listener stato autenticazione
-      auth.onAuthStateChanged((user) => {
-        hideLoginStatus();
-        if (user && user.email && user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-          onAuthenticated(user.email, user.displayName || "");
-        } else {
-          if (user) {
-            auth.signOut();
-            showLoginError("Accesso negato: è consentito esclusivamente un account del dominio @iisgbvico.it.");
-          }
-          showLoginScreen();
-        }
-      });
-    });
-
-    function showLoginScreen() {
-      document.getElementById("login-section").classList.remove("hidden");
-      document.getElementById("app-section").classList.add("hidden");
-      document.getElementById("user-badge").classList.add("hidden");
-      document.getElementById("user-badge").classList.remove("flex");
-    }
-
-    function onAuthenticated(email, displayName) {
-      currentUser = { email: email.toLowerCase(), displayName };
-      document.getElementById("login-section").classList.add("hidden");
-      document.getElementById("app-section").classList.remove("hidden");
-      const badge = document.getElementById("user-badge");
-      badge.classList.remove("hidden");
-      badge.classList.add("flex");
-      document.getElementById("user-email-display").textContent = currentUser.email;
-
-      const inferredName = displayName || formatNameFromEmail(currentUser.email);
-      if (inferredName) {
-        if (!document.getElementById("teacher-name").value) {
-          document.getElementById("teacher-name").value = inferredName;
-        }
-        if (!document.getElementById("file-teacher").value) {
-          document.getElementById("file-teacher").value = inferredName;
-        }
-      }
-
-      loadArchiveRecords();
-      loadSharedFiles();
-
-      const params = new URLSearchParams(window.location.search);
-      const targetClasse = params.get("classe");
-      const targetInd = params.get("ind");
-      if (targetClasse) {
-        switchTab("files");
-        if (targetInd && STRUTTURA_SCUOLA[targetInd]) {
-          document.getElementById("files-filter-ind").value = targetInd;
-          updateFilesFilterClassi();
-        }
-        document.getElementById("files-filter-classe").value = targetClasse;
-        renderFilesList();
-      }
-    }
-
-    function formatNameFromEmail(email) {
-      const local = email.split("@")[0] || "";
-      const parts = local.split(".");
-      if (parts.length >= 2) {
-        return "Prof. " + parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
-      }
-      return "";
-    }
-
-    // =========================================================================
-    // 4. AUTENTICAZIONE RISERVATA @iisgbvico.it (FIX PER SAFARI / IPHONE 15)
-    // =========================================================================
-    function checkGdprConsent() {
-      if (!document.getElementById("gdpr-consent").checked) {
-        showLoginError("Devi spuntare la casella dell'informativa privacy GDPR (Reg. UE 679/2016) prima di accedere.");
-        return false;
-      }
-      hideLoginError();
-      return true;
-    }
-
-    function showLoginError(msg) {
-      const box = document.getElementById("login-error");
-      box.textContent = msg;
-      box.classList.remove("hidden");
-    }
-
-    function hideLoginError() {
-      document.getElementById("login-error").classList.add("
+            <pre class="bg-slate-900 text-sky-300 p-3.
