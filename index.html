@@ -228,6 +228,14 @@
 // (poi in Google Cloud → Credenziali aggiungi https://maurigrimaldi.github.io tra le "Origini JavaScript autorizzate")
 const GOOGLE_CLIENT_ID = "576546829158-tattu2l2con00j3al56tdc41fj7hkic3.apps.googleusercontent.com";
 const DOM = "@iisgbvico.it";
+const HD = "iisgbvico.it";
+const isDomainEmail = e => /^[^@\s]+@iisgbvico\.it$/i.test(String(e || "").trim());
+function parseJwt(t) {
+  try {
+    const p = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(atob(p).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+  } catch (e) { return null; }
+}
 const FB = {
   apiKey: "AIzaSyA1Xl24_l91sN_CBlUkdRwaGTK6ma15EhQ",
   authDomain: "archivio-verifiche-vico-98dfa.firebaseapp.com",
@@ -311,10 +319,17 @@ function initGoogle(n) {
   google.accounts.id.renderButton($("gsi-btn"), { theme: "filled_blue", size: "large", width: 300, text: "signin_with", locale: "it" });
 }
 async function onGoogleCred(resp) {
+  // Controllo PRIMA di creare qualsiasi sessione: dominio Workspace (claim "hd") ed email verificata
+  const t = parseJwt(resp.credential);
+  if (!t || t.hd !== HD || t.email_verified !== true || !isDomainEmail(t.email)) {
+    try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    setStatus(""); setError("Accesso negato: è consentito solo un account Google Workspace @iisgbvico.it.");
+    return;
+  }
   try {
     setStatus("Accesso in corso...");
     await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(resp.credential));
-  } catch (e) { setError(authErr(e) + " [" + (e.code || "") + " – " + (e.message || "") + "]"); }
+  } catch (e) { setError(authErr(e)); }
   setStatus("");
 }
 function loginPopup() {
@@ -327,7 +342,7 @@ function loginPopup() {
 async function emailAuth(mode) {
   if (!consentOk()) return;
   const em = $("em").value.trim().toLowerCase(), pw = $("pw").value;
-  if (!em.endsWith(DOM)) return setError("Inserisci un indirizzo istituzionale @iisgbvico.it.");
+  if (!isDomainEmail(em)) return setError("Inserisci un indirizzo istituzionale @iisgbvico.it.");
   if (pw.length < 6) return setError("La password deve avere almeno 6 caratteri.");
   setStatus("Verifica in corso...");
   try {
@@ -360,7 +375,7 @@ function onAuth(user) {
   }
   const em = (user.email || "").toLowerCase();
   $("badge-email").textContent = em;
-  if (!em.endsWith(DOM)) { auth.signOut(); setError("Accesso negato: serve un account @iisgbvico.it."); return; }
+  if (!isDomainEmail(em)) { user.delete().catch(() => {}).then(() => auth.signOut()); setError("Accesso negato: serve un account @iisgbvico.it."); return; }
   if (!user.emailVerified) { $("verify-email").textContent = em; showView("verify"); return; }
   if (me && me.email === em) return;
   me = { email: em };
