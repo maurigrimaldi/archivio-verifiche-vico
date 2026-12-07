@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Registro delle verifiche e dei documenti per docenti Gb. Vico</title>
- <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Registro Vico">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -222,7 +219,7 @@
 </main>
 
 <footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
- IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-07a
+ IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-07b
 </footer>
 
 <script>
@@ -510,9 +507,10 @@ function exportCSV() {
   a.download = "Registro_Verifiche_Vico_2026-2027.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function printArea(cls) {
+  // La classe resta attiva: agisce solo in stampa e su iOS "afterprint" scatta troppo presto, lasciando la pagina vuota
+  document.body.classList.remove("pr-reg", "pr-qr");
   document.body.classList.add(cls);
-  window.addEventListener("afterprint", () => document.body.classList.remove(cls), { once: true });
-  window.print();
+  setTimeout(() => window.print(), 150);
 }
 
 /* ============ FILE CLASSE ============ */
