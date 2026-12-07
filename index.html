@@ -10,7 +10,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
  input,select,textarea{font-size:16px}
  .on{background:#1d4ed8!important;color:#fff!important;border-color:#1d4ed8!important}
@@ -63,7 +62,8 @@
  <div id="msg-error" class="hidden mb-3 p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs font-medium"></div>
 
  <div id="gsi-wrap" class="pointer-events-none opacity-50 flex flex-col items-center mb-2">
-  <div id="gsi-btn" class="min-h-[44px]"></div>
+  <button type="button" onclick="loginRedirect()" class="w-72 bg-blue-700 text-white font-bold py-3.5 rounded-xl">Accedi con Google</button>
+  <p id="redir" class="text-[10px] text-slate-400 mt-2 break-all text-center"></p>
  </div>
  <div id="popup-wrap" class="hidden mb-2">
   <button type="button" onclick="loginPopup()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl">Accedi con Google Workspace</button>
@@ -219,7 +219,7 @@
 </main>
 
 <footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
- IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-06d
+ IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-07a
 </footer>
 
 <script>
@@ -229,6 +229,7 @@
 const GOOGLE_CLIENT_ID = "576546829158-tattu2l2con00j3al56tdc41fj7hkic3.apps.googleusercontent.com";
 const DOM = "@iisgbvico.it";
 const HD = "iisgbvico.it";
+const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, "");
 const isDomainEmail = e => /^[^@\s]+@iisgbvico\.it$/i.test(String(e || "").trim());
 function parseJwt(t) {
   try {
@@ -303,20 +304,27 @@ function initLogin() {
     $("consent-hint").classList.toggle("hidden", on);
     if (on) setError("");
   });
-  initGoogle(0);
+  initGoogle();
 }
-function initGoogle(n) {
-  if (GOOGLE_CLIENT_ID.startsWith("INCOLLA")) {
-    // Modalità di riserva: popup Firebase (meno affidabile su iPhone)
-    $("gsi-wrap").classList.add("hidden"); $("popup-wrap").classList.remove("hidden");
-    return;
-  }
-  if (!(window.google && google.accounts && google.accounts.id)) {
-    if (n < 40) return setTimeout(() => initGoogle(n + 1), 250);
-    return setError("Impossibile caricare Google Sign-In. Controlla la connessione o disattiva i blocchi contenuti.");
-  }
-  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCred });
-  google.accounts.id.renderButton($("gsi-btn"), { theme: "filled_blue", size: "large", width: 300, text: "signin_with", locale: "it" });
+function initGoogle() { $("redir").textContent = "Indirizzo OAuth: " + REDIRECT; }
+function loginRedirect() {
+  if (!consentOk()) return;
+  const nonce = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
+  try { localStorage.setItem("g_nonce", nonce); } catch (e) {}
+  const q = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: REDIRECT, response_type: "id_token",
+    scope: "openid email profile", nonce, prompt: "select_account", hd: HD });
+  location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + q.toString();
+}
+async function handleRedirect() {
+  const raw = location.hash.slice(1);
+  if (!/(^|&)(id_token|error)=/.test(raw)) return;
+  const h = new URLSearchParams(raw);
+  history.replaceState(null, "", location.pathname + location.search);
+  if (h.get("error")) return setError("Google ha risposto con un errore: " + h.get("error"));
+  const idt = h.get("id_token"), t = parseJwt(idt);
+  let nonce = null; try { nonce = localStorage.getItem("g_nonce"); localStorage.removeItem("g_nonce"); } catch (e) {}
+  if (!t || !nonce || t.nonce !== nonce || t.aud !== GOOGLE_CLIENT_ID) return setError("Risposta di accesso non valida: riprova.");
+  await onGoogleCred({ credential: idt });
 }
 async function onGoogleCred(resp) {
   // Controllo PRIMA di creare qualsiasi sessione: dominio Workspace (claim "hd") ed email verificata
@@ -651,6 +659,7 @@ window.addEventListener("DOMContentLoaded", () => {
   try { makeQR(); } catch (e) { console.warn("QR:", e); }
   initLogin();
   auth.onAuthStateChanged(onAuth);
+  handleRedirect();
 });
 </script>
 </body>
