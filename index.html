@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Registro delle verifiche e dei documenti per docenti Gb. Vico</title>
- <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Registro Vico">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -211,6 +208,15 @@
     <p class="text-[11px] font-semibold mt-2">Accesso riservato ai docenti @iisgbvico.it</p>
    </div>
   </div>
+  <div id="admin-box" class="hidden bg-white rounded-2xl shadow-sm border p-5 space-y-3">
+   <h3 class="text-base font-bold">👤 Elenco docenti autorizzati</h3>
+   <p class="text-xs text-slate-500">Possono entrare solo gli indirizzi di questo elenco (e gli amministratori). Gli studenti con account @iisgbvico.it vengono respinti.</p>
+   <textarea id="doc-emails" rows="4" placeholder="nome.cognome@iisgbvico.it (uno per riga, oppure separati da virgola)" class="w-full px-3 py-2.5 rounded-xl border"></textarea>
+   <button onclick="addDocenti()" class="bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">➕ Aggiungi all'elenco</button>
+   <p id="doc-msg" class="text-xs text-slate-600"></p>
+   <div id="doc-count" class="text-xs font-bold"></div>
+   <div id="doc-list" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+  </div>
   <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-3 text-xs">
    <h3 class="text-base font-bold">Regole Firebase (da incollare nella console)</h3>
    <p class="text-slate-600">Authentication → Impostazioni → Domini autorizzati: aggiungi <code>maurigrimaldi.github.io</code>.</p>
@@ -222,7 +228,7 @@
 </main>
 
 <footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
- IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-07b
+ IIS "G.B. Vico" • Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026–2027) • Conforme Reg. UE 679/2016 • v2026-12-07c
 </footer>
 
 <script>
@@ -232,6 +238,7 @@
 const GOOGLE_CLIENT_ID = "576546829158-tattu2l2con00j3al56tdc41fj7hkic3.apps.googleusercontent.com";
 const DOM = "@iisgbvico.it";
 const HD = "iisgbvico.it";
+const ADMINS = ["maurizio.grimaldi@iisgbvico.it"]; // amministratori: gestiscono l'elenco docenti
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, "");
 const isDomainEmail = e => /^[^@\s]+@iisgbvico\.it$/i.test(String(e || "").trim());
 function parseJwt(t) {
@@ -269,7 +276,7 @@ const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"
 const fmtDate = d => { if (!d) return ""; const [y,m,g] = d.split("-"); return `${g}/${m}/${y}`; };
 const fmtBytes = b => b < 1024 ? b + " B" : b < 1048576 ? (b/1024).toFixed(1) + " KB" : (b/1048576).toFixed(2) + " MB";
 
-let me = null, unsubs = [], records = [], files = [], src = "local";
+let me = null, unsubs = [], records = [], files = [], docenti = [], src = "local", checkingAuth = false;
 const sel = { quad: QUADS[0], ind: INDS[0], classe: S[INDS[0]].classi[0], mat: S[INDS[0]].materie[0] };
 
 /* ============ MESSAGGI ============ */
@@ -379,9 +386,10 @@ function showView(v) {
   ["login","verify","app"].forEach(k => $("v-" + k).classList.toggle("hidden", k !== v));
   const b = $("badge"); b.classList.toggle("hidden", v === "login"); b.classList.toggle("flex", v !== "login");
 }
-function onAuth(user) {
+async function onAuth(user) {
   if (!user) {
-    me = null; unsubs.forEach(u => u()); unsubs = []; records = []; files = [];
+    me = null; unsubs.forEach(u => u()); unsubs = []; records = []; files = []; docenti = [];
+    $("admin-box").classList.add("hidden");
     showView("login"); return;
   }
   const em = (user.email || "").toLowerCase();
@@ -389,8 +397,28 @@ function onAuth(user) {
   if (!isDomainEmail(em)) { user.delete().catch(() => {}).then(() => auth.signOut()); setError("Accesso negato: serve un account @iisgbvico.it."); return; }
   if (!user.emailVerified) { $("verify-email").textContent = em; showView("verify"); return; }
   if (me && me.email === em) return;
-  me = { email: em };
+  if (checkingAuth) return;
+  checkingAuth = true;
+  const isAdmin = ADMINS.includes(em);
+  let ok = isAdmin, why = "";
+  if (!ok) {
+    try { ok = (await db.collection("docenti").doc(em).get()).exists; }
+    catch (e) { why = " [" + (e.code || e.message) + "]"; }
+  }
+  checkingAuth = false;
+  if (!ok) {
+    user.delete().catch(() => {}).then(() => auth.signOut());
+    setError("Accesso non autorizzato: " + em + " non risulta nell'elenco dei docenti." + why + " Se sei un docente, chiedi all'amministratore di aggiungerti.");
+    return;
+  }
+  me = { email: em, admin: isAdmin };
   showView("app");
+  if (isAdmin) {
+    $("admin-box").classList.remove("hidden");
+    unsubs.push(db.collection("docenti").onSnapshot(
+      sn => { docenti = sn.docs.map(d => d.id).sort(); renderDocenti(); },
+      e => console.error("docenti:", e)));
+  }
   const name = user.displayName || nameFromEmail(em);
   if (!$("a-doc").value) $("a-doc").value = name;
   if (!$("f-doc").value) $("f-doc").value = name;
@@ -606,6 +634,31 @@ function copyClassLink() {
     .then(() => alert("Link copiato:\n" + url)).catch(() => prompt("Copia il link:", url));
 }
 
+/* ============ ELENCO DOCENTI (solo amministratori) ============ */
+async function addDocenti() {
+  const list = [...new Set($("doc-emails").value.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+  const ok = list.filter(isDomainEmail), bad = list.filter(x => !isDomainEmail(x));
+  if (!ok.length) { $("doc-msg").textContent = "Nessun indirizzo @iisgbvico.it valido."; return; }
+  try {
+    for (let i = 0; i < ok.length; i += 400) {
+      const b = db.batch();
+      ok.slice(i, i + 400).forEach(em => b.set(db.collection("docenti").doc(em), { email: em, aggiuntoDa: me.email, createdAt: new Date().toISOString() }));
+      await b.commit();
+    }
+    $("doc-emails").value = "";
+    $("doc-msg").textContent = ok.length + " indirizzi aggiunti." + (bad.length ? " Ignorati: " + bad.join(", ") : "");
+  } catch (e) { $("doc-msg").textContent = "Errore: " + e.message; }
+}
+function renderDocenti() {
+  $("doc-count").textContent = "Docenti autorizzati: " + docenti.length;
+  $("doc-list").innerHTML = docenti.map(em => `<div class="flex items-center justify-between bg-slate-50 border rounded-lg px-3 py-1.5 text-xs">
+    <span class="break-all">${esc(em)}</span><button data-rm="${esc(em)}" class="text-red-700 font-bold px-2">✕</button></div>`).join("");
+}
+async function removeDocente(em) {
+  if (!confirm("Togliere " + em + " dall'elenco dei docenti?")) return;
+  try { await db.collection("docenti").doc(em).delete(); } catch (e) { alert("Errore: " + e.message); }
+}
+
 /* ============ QR & REGOLE ============ */
 function makeQR() {
   const url = $("qr-url").value.trim() || location.origin + location.pathname;
@@ -613,21 +666,31 @@ function makeQR() {
   new QRCode($("qr-canvas"), { text: url, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
   $("qr-caption").textContent = url;
 }
+const ADM = ADMINS.map(e => "'" + e + "'").join(", ");
 const RULES_FS = `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function ok() {
+    function verificato() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@iisgbvico\\\\.it$');
     }
+    function admin() { return verificato() && request.auth.token.email in [${ADM}]; }
+    function docente() {
+      return admin() || (verificato()
+        && exists(/databases/$(database)/documents/docenti/$(request.auth.token.email)));
+    }
+    match /docenti/{email} {
+      allow get: if verificato() && request.auth.token.email == email;
+      allow list, write: if admin();
+    }
     match /archivio_verifiche/{id} {
-      allow read, create: if ok();
+      allow read, create: if docente();
       allow update, delete: if false;
     }
     match /archivio_file_classe/{id} {
-      allow read, create: if ok();
-      allow delete: if ok() && request.auth.token.email == resource.data.uploaderEmail;
+      allow read, create: if docente();
+      allow delete: if docente() && request.auth.token.email == resource.data.uploaderEmail;
       allow update: if false;
     }
   }
@@ -635,14 +698,16 @@ service cloud.firestore {
 const RULES_ST = `rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /classi_vico/{allPaths=**} {
-      allow read: if request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('.*@iisgbvico\\\\.it$');
-      allow write: if request.auth != null
+    function docente() {
+      return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@iisgbvico\\\\.it$')
-        && request.resource.size < 25 * 1024 * 1024;
+        && (request.auth.token.email in [${ADM}]
+          || firestore.exists(/databases/(default)/documents/docenti/$(request.auth.token.email)));
+    }
+    match /classi_vico/{allPaths=**} {
+      allow read, delete: if docente();
+      allow create, update: if docente() && request.resource.size < 25 * 1024 * 1024;
     }
   }
 }`;
@@ -659,6 +724,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (d) downloadFile(d.dataset.dl); else if (x) deleteFile(x.dataset.del);
   });
   initSelectors(); renderChips(); $("f-quad").value = sel.quad;
+  $("doc-list").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) removeDocente(b.dataset.rm); });
   $("qr-url").value = location.origin + location.pathname;
   try { makeQR(); } catch (e) { console.warn("QR:", e); }
   initLogin();
