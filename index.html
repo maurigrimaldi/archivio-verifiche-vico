@@ -31,7 +31,7 @@
   <div class="flex items-center gap-3">
    <div class="bg-white text-blue-900 font-extrabold rounded-lg w-10 h-10 flex items-center justify-center text-sm">VICO</div>
    <div><h1 class="text-sm font-bold leading-tight">Registro delle verifiche e dei documenti per docenti Gb. Vico</h1>
-   <p class="text-xs text-blue-200">IIS "G.B. Vico" â€¢ A.S. 2026â€“2027</p></div>
+   <p class="text-xs text-blue-200">IIS "G.B. Vico" &#x2022; A.S. 2026&#x2013;2027</p></div>
   </div>
   <div id="badge" class="hidden items-center gap-2">
    <span id="badge-email" class="text-xs bg-blue-800 px-2 py-1 rounded-full truncate max-w-[130px]"></span>
@@ -50,11 +50,11 @@
   <p class="text-sm text-slate-600 mt-1">Solo account <strong>@iisgbvico.it</strong></p>
  </div>
  <div id="inapp" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium">
-  Sembra che tu stia usando il browser interno di un'app (WhatsApp, Instagram, Gmailâ€¦). Google blocca l'accesso da qui: tocca i tre puntini / l'icona di condivisione e scegli <strong>Apri in Safari</strong>.
+  Sembra che tu stia usando il browser interno di un'app (WhatsApp, Instagram, Gmail&#x2026;). Google blocca l'accesso da qui: tocca i tre puntini / l'icona di condivisione e scegli <strong>Apri in Safari</strong>.
  </div>
  <div class="bg-slate-50 border rounded-xl p-4 mb-4 text-xs space-y-2">
-  <div class="font-bold">ðŸ”’ Informativa Privacy (Art. 13 Reg. UE 679/2016 â€“ GDPR)</div>
-  <p><strong>Titolare:</strong> IIS "G.B. Vico". Dati trattati: nome, email istituzionale, data/ora di deposito, classe, disciplina e allegati didattici, per la tracciabilitÃ  interna delle verifiche e la condivisione tra i soli docenti abilitati alla singola classe (A.S. 2026â€“2027).</p>
+  <div class="font-bold">&#x1F512; Informativa Privacy (Art. 13 Reg. UE 679/2016 &#x2013; GDPR)</div>
+  <p><strong>Titolare:</strong> IIS "G.B. Vico". Dati trattati: nome, email istituzionale, data/ora di deposito, classe, disciplina e allegati didattici, per la tracciabilit&#xE0; interna delle verifiche e la condivisione tra i soli docenti abilitati alla singola classe (A.S. 2026&#x2013;2027).</p>
   <p class="text-red-700 font-semibold">Vietato caricare dati sensibili di studenti (diagnosi, certificazioni L. 104/92, PDP/PEI nominativi).</p>
   <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
    <input id="consent" type="checkbox" class="mt-0.5 w-5 h-5">
@@ -102,10 +102,10 @@
   Non sei ancora abilitato ad alcuna classe. Chiedi all'amministratore di abilitarti alle classi in cui insegni.
  </div>
  <nav class="bg-white rounded-2xl shadow-sm border grid grid-cols-4 text-center text-xs overflow-hidden">
-  <button data-tab="archivia" class="tab py-3.5 tab-on">ðŸ“¦ Archivia</button>
-  <button data-tab="registro" class="tab py-3.5 text-slate-600">ðŸ“‹ Registro</button>
-  <button data-tab="files" class="tab py-3.5 text-slate-600">ðŸ“‚ File Classe</button>
-  <button data-tab="setup" class="tab py-3.5 text-slate-600">ðŸ“± QR &amp; Setup</button>
+  <button data-tab="archivia" class="tab py-3.5 tab-on">&#x1F4E6; Archivia</button>
+  <button data-tab="registro" class="tab py-3.5 text-slate-600">&#x1F4CB; Registro</button>
+  <button data-tab="files" class="tab py-3.5 text-slate-600">&#x1F4C2; File Classe</button>
+  <button data-tab="setup" class="tab py-3.5 text-slate-600">&#x1F4F1; QR &amp; Setup</button>
  </nav>
 
  <!-- ARCHIVIA -->
@@ -120,10 +120,10 @@
    <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">5. Data</label><input id="a-date" type="date" class="w-full px-3 py-2.5 rounded-xl border"></div>
    <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">6. Docente</label><input id="a-doc" type="text" placeholder="Prof. Mario Rossi" class="w-full px-3 py-2.5 rounded-xl border"></div>
   </div>
-  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">Note (facoltativo)</label><input id="a-note" type="text" placeholder="Plico da 24 verifiche â€“ Faldone 2" class="w-full px-3 py-2.5 rounded-xl border"></div>
-  <button id="a-btn" onclick="saveDeposit()" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl text-base">âœ” Registra Deposito in Archivio</button>
+  <div><label class="block text-xs font-bold uppercase text-slate-600 mb-1">Note (facoltativo)</label><input id="a-note" type="text" placeholder="Plico da 24 verifiche &#x2013; Faldone 2" class="w-full px-3 py-2.5 rounded-xl border"></div>
+  <button id="a-btn" onclick="saveDeposit()" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl text-base">&#x2714; Registra Deposito in Archivio</button>
   <div id="receipt" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm space-y-1">
-   <div class="font-bold">âœ… Deposito protocollato <span id="receipt-code" class="text-xs font-mono bg-emerald-200 px-2 py-0.5 rounded"></span></div>
+   <div class="font-bold">&#x2705; Deposito protocollato <span id="receipt-code" class="text-xs font-mono bg-emerald-200 px-2 py-0.5 rounded"></span></div>
    <p id="receipt-text" class="text-xs"></p>
   </div>
  </div>
@@ -133,8 +133,8 @@
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
    <div><h2 class="text-lg font-bold">Registro Generale</h2><p class="text-xs text-slate-500">Filtra ed esporta a fine quadrimestre.</p></div>
    <div class="flex gap-2">
-    <button onclick="exportCSV()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">ðŸ“¥ CSV</button>
-    <button onclick="printArea('pr-reg')" class="bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">ðŸ–¨ Stampa / PDF</button>
+    <button onclick="exportCSV()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">&#x1F4E5; CSV</button>
+    <button onclick="printArea('pr-reg')" class="bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">&#x1F5A8; Stampa / PDF</button>
    </div>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border">
@@ -145,7 +145,7 @@
    <input id="r-doc" type="text" placeholder="Cerca docente..." class="col-span-2 sm:col-span-1 px-2 py-2 rounded-lg border bg-white">
   </div>
   <div id="print-area">
-   <h1 class="hidden print:block text-lg font-bold mb-2">IIS "G.B. Vico" â€“ Registro Archiviazione Verifiche (A.S. 2026â€“2027)</h1>
+   <h1 class="hidden print:block text-lg font-bold mb-2">IIS "G.B. Vico" &#x2013; Registro Archiviazione Verifiche (A.S. 2026&#x2013;2027)</h1>
    <div class="overflow-x-auto"><table class="w-full text-left text-xs">
     <thead><tr class="bg-slate-100 border-b"><th class="p-2">Data</th><th class="p-2">Quadrimestre</th><th class="p-2">Classe</th><th class="p-2">Disciplina</th><th class="p-2">Docente</th><th class="p-2">Protocollo / Note</th></tr></thead>
     <tbody id="r-body" class="divide-y"></tbody>
@@ -169,8 +169,8 @@
    </div>
    <div class="bg-slate-50 border rounded-xl p-3 space-y-3">
     <div class="flex gap-2 text-xs">
-     <button id="src-local" onclick="setSrc('local')" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-semibold">ðŸ“Ž File dal dispositivo</button>
-     <button id="src-link" onclick="setSrc('link')" class="px-3 py-1.5 rounded-lg bg-white border font-semibold">ðŸ”— Link Drive</button>
+     <button id="src-local" onclick="setSrc('local')" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-semibold">&#x1F4CE; File dal dispositivo</button>
+     <button id="src-link" onclick="setSrc('link')" class="px-3 py-1.5 rounded-lg bg-white border font-semibold">&#x1F517; Link Drive</button>
     </div>
     <div id="box-local"><input id="f-file" type="file" class="block w-full text-xs">
      <p class="text-[11px] text-slate-500 mt-1">Con Firebase Storage attivo: max 25 MB. Senza Storage: max 700 KB nel database.</p></div>
@@ -178,12 +178,12 @@
      <p class="text-[11px] text-slate-500 mt-1">Per file pesanti: condividi su Drive solo con le persone interessate e incolla il link.</p></div>
    </div>
    <p id="f-prog" class="hidden text-xs font-semibold text-blue-800"></p>
-   <button id="f-btn" onclick="uploadFile()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm">â¬†ï¸ Carica e Condividi</button>
+   <button id="f-btn" onclick="uploadFile()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm">&#x2B06;&#xFE0F; Carica e Condividi</button>
   </div>
   <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-4">
    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <div><h3 class="text-base font-bold">Archivio File Condivisi</h3><p class="text-xs text-slate-500">Filtra per classe e copia il link da inviare ai colleghi abilitati.</p></div>
-    <button onclick="copyClassLink()" class="bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold px-3 py-2 rounded-xl">ðŸ”— Copia link classe</button>
+    <button onclick="copyClassLink()" class="bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold px-3 py-2 rounded-xl">&#x1F517; Copia link classe</button>
    </div>
    <div class="grid sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border">
     <select id="ff-ind" class="px-2 py-2 rounded-lg border bg-white"><option value="">Tutti gli indirizzi</option></select>
@@ -203,10 +203,10 @@
    <div class="flex flex-col sm:flex-row gap-2 mb-4">
     <input id="qr-url" type="url" class="flex-1 px-3 py-2.5 rounded-xl border">
     <button onclick="makeQR()" class="bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Aggiorna QR</button>
-    <button onclick="printArea('pr-qr')" class="bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl">ðŸ–¨ Stampa</button>
+    <button onclick="printArea('pr-qr')" class="bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl">&#x1F5A8; Stampa</button>
    </div>
    <div id="qr-poster" class="border-2 border-dashed rounded-2xl p-6 text-center max-w-md mx-auto bg-slate-50">
-    <p class="text-xs font-extrabold uppercase tracking-widest text-blue-800">IIS "G.B. Vico" â€¢ A.S. 2026â€“2027</p>
+    <p class="text-xs font-extrabold uppercase tracking-widest text-blue-800">IIS "G.B. Vico" &#x2022; A.S. 2026&#x2013;2027</p>
     <h3 class="text-lg font-extrabold mt-1">ARCHIVIO VERIFICHE SCRITTE</h3>
     <p class="text-xs text-slate-600 mt-1 mb-4">Inquadra il QR con la fotocamera per registrare il deposito o accedere ai file di classe.</p>
     <div id="qr-canvas" class="inline-block bg-white p-3 rounded-xl border"></div>
@@ -215,34 +215,34 @@
    </div>
   </div>
   <div id="admin-box" class="hidden bg-white rounded-2xl shadow-sm border p-5 space-y-3">
-   <h3 class="text-base font-bold">ðŸ‘¤ Docenti e classi abilitate</h3>
+   <h3 class="text-base font-bold">&#x1F464; Docenti e classi abilitate</h3>
    <p class="text-xs text-slate-500">Ogni docente vede, carica e scarica solo i file delle classi a cui lo abiliti. Gli altri account (studenti compresi) vengono respinti.</p>
    <textarea id="doc-emails" rows="3" placeholder="nome.cognome@iisgbvico.it (uno per riga, oppure separati da virgola)" class="w-full px-3 py-2.5 rounded-xl border"></textarea>
    <select id="ad-ind" class="w-full px-3 py-2.5 rounded-xl border bg-white"></select>
    <div id="ad-classi" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
-   <button onclick="addDocenti()" class="bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">âž• Abilita alle classi selezionate</button>
+   <button onclick="addDocenti()" class="bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">&#x2795; Abilita alle classi selezionate</button>
    <p id="doc-msg" class="text-xs text-slate-600"></p>
    <div id="doc-count" class="text-xs font-bold"></div>
    <div id="doc-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
   </div>
   <div class="bg-white rounded-2xl shadow-sm border p-5 space-y-3 text-xs">
    <h3 class="text-base font-bold">Regole Firebase (da incollare nella console)</h3>
-   <p class="text-slate-600">Authentication â†’ Impostazioni â†’ Domini autorizzati: aggiungi <code>maurigrimaldi.github.io</code>.</p>
-   <div class="font-bold">Firestore â†’ Regole</div><pre id="rules-fs" class="bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
-   <div class="font-bold">Storage â†’ Regole</div><pre id="rules-st" class="bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
+   <p class="text-slate-600">Authentication &#x2192; Impostazioni &#x2192; Domini autorizzati: aggiungi <code>maurigrimaldi.github.io</code>.</p>
+   <div class="font-bold">Firestore &#x2192; Regole</div><pre id="rules-fs" class="bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
+   <div class="font-bold">Storage &#x2192; Regole</div><pre id="rules-st" class="bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto text-[11px]"></pre>
   </div>
  </div>
 </section>
 </main>
 
 <footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
- IIS "G.B. Vico" â€¢ Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026â€“2027) â€¢ Conforme Reg. UE 679/2016 â€¢ v2026-12-19a
+ IIS "G.B. Vico" &#x2022; Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026&#x2013;2027) &#x2022; Conforme Reg. UE 679/2016 &#x2022; v2026-12-19a
 </footer>
 
 <script>
 /* ============ CONFIGURAZIONE ============ */
-// Firebase Console â†’ Authentication â†’ Metodo di accesso â†’ Google â†’ "Web client ID"
-// (poi in Google Cloud â†’ Credenziali aggiungi https://maurigrimaldi.github.io tra le "Origini JavaScript autorizzate")
+// Firebase Console \u2192 Authentication \u2192 Metodo di accesso \u2192 Google \u2192 "Web client ID"
+// (poi in Google Cloud \u2192 Credenziali aggiungi https://maurigrimaldi.github.io tra le "Origini JavaScript autorizzate")
 const GOOGLE_CLIENT_ID = "576546829158-tattu2l2con00j3al56tdc41fj7hkic3.apps.googleusercontent.com";
 const DOM = "@iisgbvico.it";
 const HD = "iisgbvico.it";
@@ -263,7 +263,7 @@ const FB = {
   messagingSenderId: "808290873910",
   appId: "1:808290873910:web:a622a1885b0acc3f971e97"
 };
-const QUADS = ["1Â° Quadrimestre (Set-Gen)", "2Â° Quadrimestre (Gen-Giu)"];
+const QUADS = ["1\u00B0 Quadrimestre (Set-Gen)", "2\u00B0 Quadrimestre (Gen-Giu)"];
 const S = {
   "Liceo Classico": { classi: ["1A","2A","3A","4A","5A","1B","2B","3B","4B","5B","1C","2C","3C","4C","5C","3D","4D","5D"],
     materie: ["Italiano","Latino","Greco","Inglese","Matematica"] },
@@ -302,15 +302,15 @@ function setError(m) { const b = $("msg-error"); b.textContent = m || ""; b.clas
 function authErr(e) {
   const c = (e && e.code) || "";
   const t = {
-    "auth/unauthorized-domain": "Dominio non autorizzato: in Firebase â†’ Authentication â†’ Impostazioni â†’ Domini autorizzati aggiungi maurigrimaldi.github.io.",
-    "auth/operation-not-allowed": "Metodo di accesso non abilitato in Firebase â†’ Authentication â†’ Metodo di accesso.",
+    "auth/unauthorized-domain": "Dominio non autorizzato: in Firebase \u2192 Authentication \u2192 Impostazioni \u2192 Domini autorizzati aggiungi maurigrimaldi.github.io.",
+    "auth/operation-not-allowed": "Metodo di accesso non abilitato in Firebase \u2192 Authentication \u2192 Metodo di accesso.",
     "auth/popup-blocked": "Popup bloccato da Safari: consentilo e riprova.",
     "auth/popup-closed-by-user": "Finestra di accesso chiusa prima del termine.",
     "auth/cancelled-popup-request": "Richiesta annullata, riprova.",
     "auth/invalid-credential": "Credenziali non valide.",
     "auth/wrong-password": "Password errata.",
     "auth/user-not-found": "Account inesistente: usa 'Crea Account'.",
-    "auth/email-already-in-use": "Email giÃ  registrata: usa 'Accedi'.",
+    "auth/email-already-in-use": "Email gi\u00E0 registrata: usa 'Accedi'.",
     "auth/weak-password": "Password troppo debole (minimo 6 caratteri).",
     "auth/network-request-failed": "Errore di rete: controlla la connessione."
   };
@@ -358,13 +358,13 @@ async function onGoogleCred(resp) {
   const t = parseJwt(resp.credential);
   if (!t || t.hd !== HD || t.email_verified !== true || !isDomainEmail(t.email)) {
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
-    setStatus(""); setError("Accesso negato: Ã¨ consentito solo un account Google Workspace @iisgbvico.it. [email: " + (t && t.email) + ", dominio: " + (t && t.hd) + ", verificata: " + (t && t.email_verified) + "]");
+    setStatus(""); setError("Accesso negato: \u00E8 consentito solo un account Google Workspace @iisgbvico.it. [email: " + (t && t.email) + ", dominio: " + (t && t.hd) + ", verificata: " + (t && t.email_verified) + "]");
     return;
   }
   try {
     setStatus("Accesso in corso...");
     await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(resp.credential));
-  } catch (e) { setError(authErr(e) + " [" + (e.code || "") + " â€“ " + (e.message || "") + "]"); }
+  } catch (e) { setError(authErr(e) + " [" + (e.code || "") + " \u2013 " + (e.message || "") + "]"); }
   setStatus("");
 }
 function loginPopup() {
@@ -558,10 +558,10 @@ async function saveDeposit() {
   try {
     await db.collection("classi").doc(ck(rec.indirizzo, rec.classe)).collection("verifiche").add(rec);
     $("receipt-code").textContent = rec.protocollo;
-    $("receipt-text").innerHTML = `<strong>${esc(rec.docente)}</strong> ha depositato le verifiche di <strong>${esc(rec.materia)}</strong> per la classe <strong>${esc(rec.classe)} (${esc(rec.indirizzo)})</strong> â€“ ${esc(rec.quadrimestre)} il ${fmtDate(rec.dataDeposito)}.`;
+    $("receipt-text").innerHTML = `<strong>${esc(rec.docente)}</strong> ha depositato le verifiche di <strong>${esc(rec.materia)}</strong> per la classe <strong>${esc(rec.classe)} (${esc(rec.indirizzo)})</strong> \u2013 ${esc(rec.quadrimestre)} il ${fmtDate(rec.dataDeposito)}.`;
     $("receipt").classList.remove("hidden"); $("a-note").value = "";
   } catch (e) { alert("Errore di salvataggio: " + e.message); }
-  btn.disabled = false; btn.textContent = "âœ” Registra Deposito in Archivio";
+  btn.disabled = false; btn.textContent = "\u2714 Registra Deposito in Archivio";
 }
 
 /* ============ REGISTRO ============ */
@@ -631,7 +631,7 @@ async function uploadFile() {
         return done(`File "${file.name}" caricato!`);
       } catch (e) { prog.classList.add("hidden"); console.warn("Storage non disponibile, provo Firestore:", e); }
     }
-    if (file.size > 700 * 1024) return alert("File oltre 700 KB e Firebase Storage non Ã¨ attivo: attivalo oppure usa il link Drive.");
+    if (file.size > 700 * 1024) return alert("File oltre 700 KB e Firebase Storage non \u00E8 attivo: attivalo oppure usa il link Drive.");
     await col.add({ ...base, fileName: file.name, fileSize: file.size, mimeType: file.type || "application/octet-stream",
       storageType: "firestore_inline", base64Data: await toB64(file), createdAt: new Date().toISOString() });
     done(`File "${file.name}" caricato!`);
@@ -648,15 +648,15 @@ function renderFiles() {
     return `<div class="p-3.5 rounded-xl border bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
      <div class="space-y-1">
       <div class="flex flex-wrap items-center gap-1.5">
-       <span class="bg-blue-900 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${esc(f.classe)} â€¢ ${esc(f.indirizzo)}</span>
+       <span class="bg-blue-900 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${esc(f.classe)} \u2022 ${esc(f.indirizzo)}</span>
        <span class="bg-indigo-100 text-indigo-800 text-[11px] font-semibold px-2 py-0.5 rounded-md">${esc(f.materia)}</span>
        <span class="text-[11px] text-slate-500">${esc(f.quadrimestre)}</span></div>
       <div class="font-bold text-sm">${esc(f.titolo)}</div>
-      <div class="text-xs text-slate-600">File: <span class="font-mono text-[11px]">${esc(f.fileName)}</span> (${f.fileSize ? fmtBytes(f.fileSize) : "Link esterno"}) â€¢ ${esc(f.docente)} â€¢ ${f.createdAt ? new Date(f.createdAt).toLocaleDateString("it-IT") : ""}</div>
+      <div class="text-xs text-slate-600">File: <span class="font-mono text-[11px]">${esc(f.fileName)}</span> (${f.fileSize ? fmtBytes(f.fileSize) : "Link esterno"}) \u2022 ${esc(f.docente)} \u2022 ${f.createdAt ? new Date(f.createdAt).toLocaleDateString("it-IT") : ""}</div>
      </div>
      <div class="flex items-center gap-2 shrink-0">
-      <button data-dl="${esc(f.id)}" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">â¬‡ï¸ Scarica</button>
-      ${own ? `<button data-del="${esc(f.id)}" title="Elimina" class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-2 rounded-xl">ðŸ—‘</button>` : ""}
+      <button data-dl="${esc(f.id)}" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">\u2B07\uFE0F Scarica</button>
+      ${own ? `<button data-del="${esc(f.id)}" title="Elimina" class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-2 rounded-xl">\uD83D\uDDD1</button>` : ""}
      </div></div>`;
   }).join("");
 }
@@ -721,7 +721,7 @@ function renderDocenti() {
   $("doc-list").innerHTML = docenti.map(em => {
     const ps = perms.filter(p => p.email === em);
     const tags = ps.length
-      ? ps.map(p => `<span class="bg-blue-100 text-blue-900 rounded-md px-2 py-0.5">${esc(p.classe)} Â· ${esc(p.ind)} <button data-rp="${esc(p.id)}" class="font-bold text-red-700">âœ•</button></span>`).join("")
+      ? ps.map(p => `<span class="bg-blue-100 text-blue-900 rounded-md px-2 py-0.5">${esc(p.classe)} \u00B7 ${esc(p.ind)} <button data-rp="${esc(p.id)}" class="font-bold text-red-700">\u2715</button></span>`).join("")
       : `<span class="text-amber-700">Nessuna classe abilitata</span>`;
     return `<div class="bg-slate-50 border rounded-lg px-3 py-2 text-xs space-y-1.5">
       <div class="flex items-center justify-between gap-2"><span class="break-all font-semibold">${esc(em)}</span>
