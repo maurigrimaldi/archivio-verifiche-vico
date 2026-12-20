@@ -53,25 +53,21 @@
   Sembra che tu stia usando il browser interno di un'app (WhatsApp, Instagram, Gmail&#x2026;). Google blocca l'accesso da qui: tocca i tre puntini / l'icona di condivisione e scegli <strong>Apri in Safari</strong>.
  </div>
  <div class="bg-slate-50 border rounded-xl p-4 mb-4 text-xs space-y-2">
-  <div class="font-bold">&#x1F512; Informativa Privacy (Art. 13 Reg. UE 679/2016 &#x2013; GDPR)</div>
-  <p><strong>Titolare:</strong> IIS "G.B. Vico". Dati trattati: nome, email istituzionale, data/ora di deposito, classe, disciplina e allegati didattici, per la tracciabilit&#xE0; interna delle verifiche e la condivisione tra i soli docenti abilitati alla singola classe (A.S. 2026&#x2013;2027).</p>
+  <div class="font-bold">&#x1F512; Accesso riservato e dichiarazione d'uso</div>
+  <p>Possono accedere solo i docenti con account @iisgbvico.it abilitati dall'amministratore. Al primo accesso dovrai leggere e accettare la dichiarazione d'uso e l'informativa privacy: senza accettazione non potrai usare l'app.</p>
   <p class="text-red-700 font-semibold">Vietato caricare dati sensibili di studenti (diagnosi, certificazioni L. 104/92, PDP/PEI nominativi).</p>
-  <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
-   <input id="consent" type="checkbox" class="mt-0.5 w-5 h-5">
-   <span class="font-medium">Dichiaro di aver letto l'informativa e mi impegno a non caricare dati sensibili di alunni.</span>
-  </label>
+  <p>Contatto DPO: dpo@info-studio.it</p>
  </div>
  <div id="msg-status" class="hidden mb-3 p-3 rounded-xl bg-blue-50 border border-blue-300 text-blue-800 text-xs font-medium"></div>
  <div id="msg-error" class="hidden mb-3 p-3 rounded-xl bg-red-50 border border-red-300 text-red-800 text-xs font-medium"></div>
 
- <div id="gsi-wrap" class="pointer-events-none opacity-50 flex flex-col items-center mb-2">
+ <div id="gsi-wrap" class="flex flex-col items-center mb-2">
   <button type="button" onclick="loginRedirect()" class="w-72 bg-blue-700 text-white font-bold py-3.5 rounded-xl">Accedi con Google</button>
   <p id="redir" class="text-[10px] text-slate-400 mt-2 break-all text-center"></p>
  </div>
  <div id="popup-wrap" class="hidden mb-2">
   <button type="button" onclick="loginPopup()" class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl">Accedi con Google Workspace</button>
  </div>
- <p id="consent-hint" class="text-center text-[11px] text-slate-500 mb-3">Spunta la casella dell'informativa per abilitare l'accesso.</p>
 
  <div class="flex items-center my-3"><div class="flex-grow border-t"></div><span class="mx-3 text-xs text-slate-400 uppercase font-semibold">oppure email e password</span><div class="flex-grow border-t"></div></div>
  <form onsubmit="return false" class="space-y-3">
@@ -94,6 +90,35 @@
   <button onclick="recheckVerify()" class="bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm">Ho verificato</button>
  </div>
  <p id="verify-msg" class="text-xs text-slate-500"></p>
+</section>
+
+<!-- DICHIARAZIONE OBBLIGATORIA -->
+<section id="v-decl" class="hidden bg-white rounded-2xl shadow-sm border p-5 max-w-xl mx-auto space-y-3">
+ <div class="text-center">
+  <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">LETTURA OBBLIGATORIA</span>
+  <h2 class="text-lg font-bold">Dichiarazione d'uso e informativa privacy</h2>
+  <p class="text-xs text-slate-500">A.S. 2026&#x2013;2027 &#x2022; da accettare prima del primo accesso</p>
+ </div>
+ <div id="decl-scroll" class="h-72 overflow-y-auto border rounded-xl bg-slate-50 p-4 text-xs space-y-3 leading-relaxed">
+  <p><strong>1. Natura sperimentale e finalit&#xE0;.</strong> Questa applicazione &#xE8; un sistema sperimentale per l'archiviazione rapida delle verifiche e per la condivisione di materiali tra docenti della stessa classe. L'uso &#xE8; consentito al solo scopo di sperimentazione, senza coinvolgere dati sensibili.</p>
+  <p><strong>2. Titolare e contatti.</strong> Titolare del trattamento: IIS "G.B. Vico". Responsabile della protezione dei dati (DPO): <strong>dpo@info-studio.it</strong>. Amministratore dell'applicazione, che abilita i docenti alle singole classi: <strong>maurizio.grimaldi@iisgbvico.it</strong>.</p>
+  <p><strong>3. Dati trattati.</strong> Nome ed email istituzionale; data e ora, classe, disciplina e note dei depositi; titoli, file e link caricati dai docenti; la presente dichiarazione (email, versione, data e ora di accettazione).</p>
+  <p><strong>4. Chi pu&#xF2; accedere.</strong> Solo docenti con account di scuola @iisgbvico.it, abilitati dall'amministratore, e soltanto ai contenuti delle classi per cui sono abilitati.</p>
+  <p><strong>5. Fornitore e luogo dei dati.</strong> L'app usa i servizi Google Firebase (Authentication, Cloud Firestore, Cloud Storage). Le risorse del progetto hanno posizione predefinita nell'area UE &#xAB;eur3&#xBB;. I termini del servizio Firebase sono accettati dalla scuola e conservati agli atti dell'istituto.</p>
+  <p><strong>6. Conservazione.</strong> I dati e i file sono conservati per il tempo strettamente necessario: 1 anno scolastico (al massimo 365 giorni dal caricamento), poi vengono cancellati.</p>
+  <p><strong>7. Diritti.</strong> Puoi esercitare i diritti previsti dagli artt. 15&#x2013;22 del Regolamento (UE) 2016/679 (accesso, rettifica, cancellazione, limitazione, opposizione) e proporre reclamo al Garante per la protezione dei dati personali, rivolgendoti al DPO all'indirizzo dpo@info-studio.it.</p>
+  <p><strong>8. Dichiarazioni del docente.</strong> Per usare l'app devi dichiarare le tre condizioni indicate qui sotto. L'accettazione viene registrata con la tua email, la versione del testo, la data e l'ora.</p>
+  <p class="text-slate-500">Fine del testo.</p>
+ </div>
+ <p id="decl-hint" class="text-[11px] font-semibold text-amber-700">Scorri il testo fino in fondo per poter dichiarare.</p>
+ <label class="flex items-start gap-2.5 text-xs cursor-pointer"><input type="checkbox" class="dchk mt-0.5 w-5 h-5" disabled>
+  <span>Dichiaro che <strong>non caricher&#xF2; mai dati sensibili</strong> degli studenti (diagnosi, certificazioni L. 104/92, PDP, PEI, dati sanitari o altri dati riservati).</span></label>
+ <label class="flex items-start gap-2.5 text-xs cursor-pointer"><input type="checkbox" class="dchk mt-0.5 w-5 h-5" disabled>
+  <span>Dichiaro che <strong>non scaricher&#xF2; dati o file dell'archivio per condividerli</strong>, comunicarli o diffonderli in modo illecito o con persone non autorizzate.</span></label>
+ <label class="flex items-start gap-2.5 text-xs cursor-pointer"><input type="checkbox" class="dchk mt-0.5 w-5 h-5" disabled>
+  <span>Dichiaro di aver letto l'informativa e che user&#xF2; l'app <strong>al solo scopo di sperimentare un sistema rapido di archiviazione</strong>, senza coinvolgere dati sensibili.</span></label>
+ <p id="decl-msg" class="text-xs text-red-700"></p>
+ <button id="decl-btn" onclick="acceptDecl()" disabled class="w-full bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm disabled:opacity-40">Accetto e accedo</button>
 </section>
 
 <!-- APP -->
@@ -236,7 +261,7 @@
 </main>
 
 <footer class="text-center text-[11px] text-slate-500 py-4 px-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
- IIS "G.B. Vico" &#x2022; Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026&#x2013;2027) &#x2022; Conforme Reg. UE 679/2016 &#x2022; v2026-12-19a
+ IIS "G.B. Vico" &#x2022; Archiviazione Verifiche &amp; Condivisione Didattica (A.S. 2026&#x2013;2027) &#x2022; DPO: dpo@info-studio.it &#x2022; Amministratore: maurizio.grimaldi@iisgbvico.it &#x2022; v2026-12-20a
 </footer>
 
 <script>
@@ -316,21 +341,11 @@ function authErr(e) {
   };
   return t[c] || `Errore (${c}): ${e && e.message || "riprova."}`;
 }
-function consentOk() {
-  if (!$("consent").checked) { setError("Spunta prima la casella dell'informativa privacy GDPR."); return false; }
-  setError(""); return true;
-}
+function consentOk() { setError(""); return true; }
 
 /* ============ LOGIN ============ */
 function initLogin() {
   if (/FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\//i.test(navigator.userAgent)) $("inapp").classList.remove("hidden");
-  $("consent").addEventListener("change", e => {
-    const on = e.target.checked;
-    $("gsi-wrap").classList.toggle("pointer-events-none", !on);
-    $("gsi-wrap").classList.toggle("opacity-50", !on);
-    $("consent-hint").classList.toggle("hidden", on);
-    if (on) setError("");
-  });
   initGoogle();
 }
 function initGoogle() { $("redir").textContent = "Indirizzo OAuth: " + REDIRECT; }
@@ -400,7 +415,7 @@ async function recheckVerify() {
 function logout() { auth.signOut(); }
 
 function showView(v) {
-  ["login","verify","app"].forEach(k => $("v-" + k).classList.toggle("hidden", k !== v));
+  ["login","verify","decl","app"].forEach(k => $("v-" + k).classList.toggle("hidden", k !== v));
   const b = $("badge"); b.classList.toggle("hidden", v === "login"); b.classList.toggle("flex", v !== "login");
 }
 async function onAuth(user) {
@@ -430,6 +445,13 @@ async function onAuth(user) {
     return;
   }
   me = { email: em, admin: isAdmin };
+  let acc = false;
+  try { acc = (await db.collection("accettazioni").doc(em + "__" + DICH_VER).get()).exists; } catch (e) { acc = false; }
+  if (!acc) { showDecl(user); return; }
+  startApp(user);
+}
+function startApp(user) {
+  const em = me.email, isAdmin = me.admin;
   showView("app");
   if (isAdmin) {
     $("admin-box").classList.remove("hidden"); initAdminForm();
@@ -448,6 +470,34 @@ async function onAuth(user) {
 function nameFromEmail(em) {
   const p = em.split("@")[0].split(".");
   return p.length >= 2 ? "Prof. " + p.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" ") : "";
+}
+
+/* ============ DICHIARAZIONE OBBLIGATORIA E CONSERVAZIONE ============ */
+const DICH_VER = "2026-12-v1"; // cambiando versione (es. a ogni anno scolastico) la dichiarazione va riaccettata
+const scad = () => firebase.firestore.Timestamp.fromDate(new Date(Date.now() + 365 * 864e5)); // scadenza: 365 giorni (TTL di Firestore)
+let declUser = null;
+function showDecl(user) {
+  declUser = user; showView("decl");
+  document.querySelectorAll(".dchk").forEach(c => { c.checked = false; c.disabled = true; });
+  $("decl-btn").disabled = true; $("decl-msg").textContent = "";
+  $("decl-hint").classList.remove("hidden"); $("decl-scroll").scrollTop = 0;
+  checkDeclScroll();
+}
+function checkDeclScroll() {
+  const b = $("decl-scroll");
+  if (b.scrollTop + b.clientHeight >= b.scrollHeight - 8) {
+    document.querySelectorAll(".dchk").forEach(c => c.disabled = false);
+    $("decl-hint").classList.add("hidden");
+  }
+}
+function updDeclBtn() { $("decl-btn").disabled = ![...document.querySelectorAll(".dchk")].every(c => c.checked); }
+async function acceptDecl() {
+  if (!me || !declUser) return;
+  $("decl-btn").disabled = true;
+  try {
+    await db.collection("accettazioni").doc(me.email + "__" + DICH_VER).set({ email: me.email, versione: DICH_VER, accettatoIl: new Date().toISOString() });
+    startApp(declUser);
+  } catch (e) { $("decl-msg").textContent = "Errore: " + e.message; $("decl-btn").disabled = false; }
 }
 
 /* ============ DATI PER CLASSE ============ */
@@ -553,7 +603,7 @@ async function saveDeposit() {
     protocollo: "VICO-" + Date.now().toString().slice(-6),
     quadrimestre: sel.quad, indirizzo: sel.ind, classe: sel.classe, materia: sel.mat,
     dataDeposito: date, docente: doc, note: $("a-note").value.trim(),
-    emailDocente: me.email, createdAt: new Date().toISOString()
+    emailDocente: me.email, createdAt: new Date().toISOString(), scadenza: scad()
   };
   try {
     await db.collection("classi").doc(ck(rec.indirizzo, rec.classe)).collection("verifiche").add(rec);
@@ -601,7 +651,7 @@ function toB64(f) { return new Promise((ok, ko) => { const r = new FileReader();
 async function uploadFile() {
   if (!me) return;
   const base = { quadrimestre: $("f-quad").value, indirizzo: $("f-ind").value, classe: $("f-classe").value, materia: $("f-mat").value,
-    titolo: $("f-title").value.trim(), docente: $("f-doc").value.trim(), uploaderEmail: me.email };
+    titolo: $("f-title").value.trim(), docente: $("f-doc").value.trim(), uploaderEmail: me.email, scadenza: scad() };
   if (!base.classe || !A(base.indirizzo).includes(base.classe)) return alert("Non sei abilitato a questa classe.");
   if (!base.titolo || !base.docente) return alert("Inserisci titolo e docente.");
   const col = db.collection("classi").doc(ck(base.indirizzo, base.classe)).collection("files");
@@ -758,13 +808,23 @@ service cloud.firestore {
         && request.auth.token.email.matches('.*@iisgbvico\\\\.it$');
     }
     function admin() { return verificato() && request.auth.token.email in [${ADM}]; }
+    function accettato() {
+      return exists(/databases/$(database)/documents/accettazioni/$(request.auth.token.email + '__${DICH_VER}'));
+    }
     function perm(classKey) {
-      return admin() || (verificato()
+      return admin() || (verificato() && accettato()
         && exists(/databases/$(database)/documents/permessi/$(request.auth.token.email + '__' + classKey)));
     }
     match /docenti/{email} {
       allow get: if verificato() && request.auth.token.email == email;
       allow list, write: if admin();
+    }
+    match /accettazioni/{id} {
+      allow get: if verificato() && (admin() || request.auth.token.email == id.split('__')[0]);
+      allow list: if admin();
+      allow create: if verificato() && id == request.auth.token.email + '__${DICH_VER}'
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
     }
     match /permessi/{id} {
       allow read: if admin() || (verificato() && resource.data.email == request.auth.token.email);
@@ -793,7 +853,8 @@ service firebase.storage {
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@iisgbvico\\\\.it$')
         && (request.auth.token.email in [${ADM}]
-          || firestore.exists(/databases/(default)/documents/permessi/$(request.auth.token.email + '__' + ind + '__' + classe)));
+          || (firestore.exists(/databases/(default)/documents/permessi/$(request.auth.token.email + '__' + ind + '__' + classe))
+            && firestore.exists(/databases/(default)/documents/accettazioni/$(request.auth.token.email + '__${DICH_VER}'))));
     }
     match /classi_vico/{ind}/{classe}/{fileName} {
       allow read, delete: if perm(ind, classe);
@@ -819,6 +880,8 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   $("qr-url").value = location.origin + location.pathname;
   try { makeQR(); } catch (e) { console.warn("QR:", e); }
+  $("decl-scroll").addEventListener("scroll", checkDeclScroll);
+  document.querySelectorAll(".dchk").forEach(c => c.addEventListener("change", updDeclBtn));
   initLogin();
   auth.onAuthStateChanged(onAuth);
   handleRedirect();
